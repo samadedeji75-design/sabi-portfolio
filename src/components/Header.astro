@@ -14,12 +14,55 @@ import MobileMenu from "./MobileMenu.astro";
   </div>
 </header>
 <style>
-  .site-header { position: sticky; z-index: 40; top: 0; display: flex; height: 56px; align-items: center; justify-content: space-between; gap: 16px; padding-inline: var(--gutter); background: var(--black); }
-  .wordmark { color: var(--paper); font: 400 30px/.9 var(--font-condensed); text-decoration: none; letter-spacing: -.02em; }
-  .site-header__right { display: flex; align-items: center; gap: 18px; }
-  .desktop-nav { display: none; align-items: center; gap: clamp(18px, 2.5vw, 36px); }
-  .desktop-nav a { min-height: 48px; display: inline-flex; align-items: center; color: var(--paper); font: 700 13px/1 var(--font-body); text-decoration: none; text-transform: uppercase; letter-spacing: .06em; }
+  .site-header {
+    --header-height: clamp(52px, 7vw, 64px);
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    display: flex;
+    height: var(--header-height);
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline: var(--gutter);
+    background: var(--black);
+  }
+  .wordmark {
+    flex: 0 0 auto;
+    color: var(--paper);
+    font: 400 clamp(24px, 3.8vw, 30px)/.9 var(--font-condensed);
+    text-decoration: none;
+    letter-spacing: -.02em;
+  }
+  .site-header__right {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.8vw, 18px);
+  }
+  .site-header__right > :global(.btn) {
+    min-height: 48px;
+    padding-inline: clamp(10px, 1.8vw, 14px);
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 36px);
+  }
+  .desktop-nav a {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--paper);
+    font: 700 13px/1 var(--font-body);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
   .desktop-nav a:hover, .desktop-nav a:focus-visible { color: var(--red); }
-  @media (max-width: 1023px) { .site-header__right > .btn { min-height: 48px; padding-inline: 14px; } }
-  @media (min-width: 1024px) { .desktop-nav { display: flex; } }
+  @media (min-width: 1024px) {
+    .site-header { gap: 24px; }
+    .desktop-nav { display: flex; }
+  }
 </style>
