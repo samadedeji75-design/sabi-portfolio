@@ -1,68 +1,310 @@
 ---
 import { site } from "../data/site";
 import Button from "./Button.astro";
-import MobileMenu from "./MobileMenu.astro";
 ---
 <header class="site-header">
   <a class="wordmark" href="/" aria-label="SABi! home">SABi!</a>
-  <div class="site-header__right">
-    <nav class="desktop-nav" aria-label="Main navigation">
+
+  <nav class="desktop-nav" aria-label="Main navigation">
+    {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+
+  <div class="header-actions">
+    <Button href={site.whatsapp} external class="header-hire">Hire Me</Button>
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu__links" aria-label="Mobile navigation">
       {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
-    <Button href={site.whatsapp} external>Hire Me</Button>
-    <MobileMenu />
+    <div class="mobile-menu__footer">
+      <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp me</a>
+      <a href={`mailto:${site.email}`}>Email me</a>
+      <div class="mobile-menu__socials">
+        {site.socials.filter((social) => !social.url.includes("{{")).map((social) => (
+          <a href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a>
+        ))}
+      </div>
+    </div>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const panel = document.querySelector<HTMLDivElement>("#mobile-menu");
+  const desktopQuery = window.matchMedia("(min-width: 1024px)");
+
+  if (header && toggle && panel) {
+    document.documentElement.classList.remove("no-js");
+    const focusable = Array.from(panel.querySelectorAll<HTMLAnchorElement>("a"));
+
+    const closeMenu = (restoreFocus = false) => {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation");
+      panel.hidden = true;
+      document.body.style.overflow = "";
+      if (restoreFocus) toggle.focus();
+    };
+
+    const openMenu = () => {
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close navigation");
+      panel.hidden = false;
+      document.body.style.overflow = "hidden";
+      focusable[0]?.focus();
+    };
+
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      if (isOpen) closeMenu(true);
+      else openMenu();
+    });
+
+    panel.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) closeMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (event.key === "Tab" && focusable.length) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    desktopQuery.addEventListener("change", (event) => {
+      if (event.matches) closeMenu();
+    });
+  }
+</script>
+
 <style>
   .site-header {
-    --header-height: clamp(52px, 7vw, 64px);
+    --site-header-height: 64px;
     position: sticky;
-    z-index: 40;
+    z-index: 50;
     top: 0;
     display: flex;
-    height: var(--header-height);
+    width: 100%;
+    height: var(--site-header-height);
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 20px;
     padding-inline: var(--gutter);
     background: var(--black);
   }
+
   .wordmark {
     flex: 0 0 auto;
     color: var(--paper);
-    font: 400 clamp(24px, 3.8vw, 30px)/.9 var(--font-condensed);
+    font: 400 28px/.9 var(--font-condensed);
+    letter-spacing: -.025em;
     text-decoration: none;
-    letter-spacing: -.02em;
   }
-  .site-header__right {
-    display: flex;
-    align-items: center;
-    gap: clamp(8px, 1.8vw, 18px);
-  }
-  .site-header__right > :global(.btn) {
-    min-height: 48px;
-    padding-inline: clamp(10px, 1.8vw, 14px);
-    font-size: .875rem;
-    white-space: nowrap;
-  }
+
   .desktop-nav {
     display: none;
     align-items: center;
-    gap: clamp(18px, 2.5vw, 36px);
+    justify-content: center;
+    gap: clamp(20px, 3vw, 40px);
+    margin-inline: auto;
   }
+
   .desktop-nav a {
-    min-height: 48px;
     display: inline-flex;
+    min-height: 48px;
     align-items: center;
     color: var(--paper);
-    font: 700 13px/1 var(--font-body);
+    font: 700 12px/1 var(--font-body);
+    letter-spacing: .09em;
     text-decoration: none;
     text-transform: uppercase;
-    letter-spacing: .06em;
+    transition: color var(--dur-fast);
   }
-  .desktop-nav a:hover, .desktop-nav a:focus-visible { color: var(--red); }
+
+  .desktop-nav a:hover,
+  .desktop-nav a:focus-visible,
+  .mobile-menu__links a:hover,
+  .mobile-menu__links a:focus-visible {
+    color: var(--red);
+  }
+
+  .header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+  }
+
+  :global(.site-header .header-hire) {
+    min-height: 48px;
+    padding-inline: 14px;
+    border-width: 2px;
+    font-size: .875rem;
+    line-height: 1;
+    box-shadow: 3px 3px 0 var(--paper);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    background: currentColor;
+    transition: transform var(--dur-fast), opacity var(--dur-fast);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    z-index: 49;
+    inset: var(--site-header-height) 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    overflow-y: auto;
+    padding: clamp(28px, 7vh, 64px) var(--gutter) max(28px, env(safe-area-inset-bottom));
+    background: var(--black);
+  }
+
+  .mobile-menu[hidden] { display: none; }
+
+  .mobile-menu__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .mobile-menu__links a {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    color: var(--paper);
+    font: 400 clamp(2.25rem, 10vw, 4.5rem)/.95 var(--font-condensed);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color var(--dur-fast);
+  }
+
+  .mobile-menu__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+  }
+
+  .mobile-menu__footer > a,
+  .mobile-menu__socials a {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    color: var(--paper);
+    font: 700 12px/1 var(--font-body);
+    letter-spacing: .07em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu__socials {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    border-top: 1px solid rgb(242 237 230 / 24%);
+    padding-top: 12px;
+  }
+
+  .mobile-menu__socials a { color: var(--gray); }
+
+  .mobile-menu__footer a:hover,
+  .mobile-menu__footer a:focus-visible { color: var(--red); }
+
+  :global(html.no-js) .site-header { height: auto; min-height: var(--site-header-height); flex-wrap: wrap; }
+  :global(html.no-js) .menu-toggle { display: none; }
+
+  :global(html.no-js) .mobile-menu {
+    position: static;
+    display: flex;
+    flex: 1 0 100%;
+    gap: 12px;
+    padding: 8px var(--gutter) 16px;
+  }
+
+  :global(html.no-js) .mobile-menu__links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  :global(html.no-js) .mobile-menu__links a {
+    min-height: 40px;
+    font: 700 12px/1 var(--font-body);
+  }
+
   @media (min-width: 1024px) {
-    .site-header { gap: 24px; }
+    .site-header { gap: 32px; }
     .desktop-nav { display: flex; }
+    .menu-toggle,
+    .mobile-menu { display: none !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .desktop-nav a,
+    .menu-toggle span,
+    .mobile-menu__links a { transition: none; }
   }
 </style>

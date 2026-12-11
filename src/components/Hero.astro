@@ -18,7 +18,7 @@ const { words, label, note } = Astro.props;
   <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
 </section>
 <style>
-  .hero { position: relative; isolation: isolate; min-height: min(760px, calc(100svh - 56px)); overflow: hidden; padding: clamp(100px, 18vw, 210px) 0 90px; background: var(--black); }
+  .hero { position: relative; isolation: isolate; min-height: min(760px, calc(100svh - 64px)); overflow: hidden; padding: clamp(100px, 18vw, 210px) 0 90px; background: var(--black); }
   .hero__image { position: absolute; z-index: -1; top: 50%; right: 0; width: 100%; height: auto; aspect-ratio: 4 / 5; overflow: hidden; opacity: .72; transform: translateY(-50%); }
   .hero__image :global(.placeholder) { height: 100%; aspect-ratio: inherit; }
   .hero__mobile-image, .hero__desktop-image { position: absolute; inset: 0; height: 100%; filter: grayscale(1) contrast(1.15); }
@@ -34,7 +34,7 @@ const { words, label, note } = Astro.props;
   .hero__scroll i::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid var(--red); border-right: 1px solid var(--red); transform: rotate(45deg); }
   @media (min-width: 640px) { .hero { min-height: 680px; } }
   @media (min-width: 1024px) {
-    .hero { min-height: min(820px, calc(100svh - 56px)); padding-top: clamp(150px, 17vw, 230px); }
+    .hero { min-height: min(820px, calc(100svh - 64px)); padding-top: clamp(150px, 17vw, 230px); }
     .hero__mobile-image { display: none; }
     .hero__desktop-image { display: block; }
     .hero__image { aspect-ratio: 16 / 9; }
