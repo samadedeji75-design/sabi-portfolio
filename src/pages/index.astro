@@ -28,8 +28,8 @@ const structuredData = {
   },
 };
 ---
-<Base title={site.tagline} description="{{META_DESCRIPTION}}" path="/" structuredData={structuredData}>
-  <Hero words={site.heroWords} />
+<Base title={site.tagline} description={site.description} path="/" structuredData={structuredData}>
+  <Hero words={site.heroWords} note="I have another idea." />
   <Marquee words={site.marquee} />
   <section class="selected-work" aria-labelledby="selected-work-title">
     <div class="selected-work__heading">
@@ -41,7 +41,7 @@ const structuredData = {
       <Button href="/work">See the work</Button>
     </div>
   </section>
-  <Statement>{"{{STATEMENT}}"}</Statement>
+  <Statement>We don&apos;t follow visual rules just because they exist. We understand them, challenge them and create something worth remembering.</Statement>
   <section class="services" aria-labelledby="services-title">
     <div class="services__heading">
       <MetaLabel label="What I do" tone="black" />

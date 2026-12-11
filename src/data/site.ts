@@ -1,6 +1,7 @@
 export const site = {
   name: "SABi!",
-  tagline: "{{TAGLINE}}",
+  tagline: "The Art of Being Skilled.",
+  description: "SABi! is a creative design practice working across graphic design, branding and creative strategy. With a thoughtful yet unconventional approach, he explores ideas from different perspectives to create distinctive designs that help ideas communicate with clarity and personality.",
   url: "https://example.pages.dev",
   email: "{{EMAIL}}",
   whatsapp: "{{WHATSAPP_URL}}",
@@ -22,5 +23,5 @@ export const site = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
-  heroWords: ["Design", "that", "hits"],
+  heroWords: ["Design", "that", "hits."],
 } as const;
