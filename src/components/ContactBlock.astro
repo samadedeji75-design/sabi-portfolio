@@ -1,0 +1,24 @@
+---
+import { site } from "../data/site";
+import Button from "./Button.astro";
+---
+<section class="contact-block" aria-labelledby="contact-title">
+  <div class="contact-block__inner">
+    <p class="contact-block__eyebrow">Have a good one in mind?</p>
+    <h2 id="contact-title">Let's talk.</h2>
+    <div class="contact-block__actions">
+      <Button href={site.whatsapp} variant="black" external>WhatsApp me</Button>
+      <Button href={`mailto:${site.email}`} variant="paper">Email me</Button>
+    </div>
+  </div>
+</section>
+<style>
+  .contact-block { background: var(--red); color: var(--black); padding: clamp(64px, 11vw, 144px) var(--gutter); }
+  .contact-block__inner { max-width: var(--max); margin-inline: auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .contact-block__eyebrow { max-width: none; margin-bottom: 12px; font: 700 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+  .contact-block h2 { font: 400 clamp(4.5rem, 18vw, 13rem)/.82 var(--font-condensed); color: var(--black); text-transform: none; }
+  .contact-block__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: clamp(28px, 5vw, 48px); }
+  .contact-block :global(.btn) { border-color: var(--black); }
+  .contact-block :global(.btn:focus-visible) { outline-color: var(--black); }
+  @media (max-width: 380px) { .contact-block__actions { flex-direction: column; width: 100%; } .contact-block__actions :global(.btn) { width: 100%; } }
+</style>

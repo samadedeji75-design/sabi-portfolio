@@ -1,0 +1,103 @@
+---
+import Base from "./Base.astro";
+import { Image } from "astro:assets";
+import Placeholder from "../components/Placeholder.astro";
+import MetaLabel from "../components/MetaLabel.astro";
+import Button from "../components/Button.astro";\nimport { site } from "../data/site";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"projects">;
+  next: CollectionEntry<"projects">;
+  Content: any;
+}
+const { entry, next, Content } = Astro.props;
+const project = entry.data;
+const facts = [
+  { label: "Client", value: project.client },
+  { label: "Role", value: project.role },
+  { label: "Tools", value: project.tools.length ? project.tools.join(", ") : undefined },
+  { label: "Year", value: String(project.year) },
+].filter((fact) => fact.value && !fact.value.includes("{{"));
+const quote = project.quote && !project.quote.text.includes("{{") ? project.quote : undefined;
+---
+<Base title={project.title} description={project.summary} path={`/work/${entry.id}`} image={undefined} type="article">
+  <article class="project-page">
+    <div class="project-page__meta">
+      <MetaLabel label={`PROJECT ${project.number} / ${project.year} / ${project.category}`} tone="gray" rule />
+    </div>
+    <div class="project-page__cover">
+      {project.cover ? (
+        <Image src={project.cover} alt={project.coverAlt || project.title} widths={[640, 960, 1280, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+      ) : (
+        <div class="project-page__cover-placeholder"><Placeholder ratio="4:5" label="COVER 4:5" /></div>
+      )}
+    </div>
+    <header class="project-page__intro">
+      <h1>{project.title}</h1>
+      <p>{project.summary}</p>
+      {facts.length > 0 && (
+        <dl class="project-page__facts">
+          {facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+        </dl>
+      )}
+    </header>
+    <div class="project-page__body"><Content /></div>
+    <section class="project-page__gallery" aria-label="Project gallery">
+      {project.gallery.length > 0 ? project.gallery.map((item) => (
+        <figure>
+          <Image src={item.src} alt={item.alt} widths={[480, 640, 960, 1280, 1600]} sizes="100vw" loading="lazy" />
+          {item.alt && <figcaption>{item.alt}</figcaption>}
+        </figure>
+      )) : (
+        <>
+          <Placeholder ratio="4:5" label="GALLERY 01 / 4:5" />
+          <Placeholder ratio="4:5" label="GALLERY 02 / 4:5" />
+        </>
+      )}
+    </section>
+    {quote && (
+      <blockquote class="project-page__quote">
+        <p>“{quote.text}”</p>
+        <MetaLabel label={quote.by} tone="black" />
+      </blockquote>
+    )}
+    <nav class="next-project" aria-label="Next project">
+      <MetaLabel label="Next project" tone="paper" />
+      <a class="next-project__title" href={`/work/${next.id}`}>{next.data.title}</a>
+      <Button href={site.whatsapp} variant="black" external>Hire me</Button>
+    </nav>
+  </article>
+</Base>
+<style>
+  .project-page { background: var(--paper); color: var(--black); }
+  .project-page__meta { padding: 18px var(--gutter); background: var(--black); color: var(--paper); }
+  .project-page__cover { width: 100%; background: var(--gray); }
+  .project-page__cover :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.15); }
+  .project-page__cover-placeholder { aspect-ratio: 4 / 5; overflow: hidden; }
+  .project-page__cover-placeholder :global(.placeholder) { height: 100%; aspect-ratio: auto; }
+  .project-page__intro { max-width: var(--max); margin-inline: auto; padding: clamp(42px, 8vw, 96px) var(--gutter) 40px; }
+  .project-page__intro h1 { font: 400 var(--fs-h1)/.82 var(--font-condensed); overflow-wrap: anywhere; }
+  .project-page__intro > p { margin-top: 20px; max-width: 60ch; font: 400 var(--fs-body)/1.5 var(--font-body); }
+  .project-page__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin-top: 38px; padding-top: 22px; border-top: 1px solid rgb(0 0 0 / 24%); }
+  .project-page__facts dt { margin-bottom: 6px; font: 700 12px/1.2 var(--font-body); letter-spacing: .07em; text-transform: uppercase; color: #555; }
+  .project-page__facts dd { overflow-wrap: anywhere; font: 500 15px/1.4 var(--font-body); }
+  .project-page__body { max-width: 60ch; margin: 0 auto; padding: 0 var(--gutter) 48px; }
+  .project-page__body h2 { margin: 36px 0 14px; font: 800 var(--fs-h3)/1 var(--font-chunky); text-transform: none; }
+  .project-page__body p { margin: 0 0 18px; font: 400 var(--fs-body)/1.6 var(--font-body); }
+  .project-page__gallery { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .project-page__gallery :global(img) { width: 100%; height: auto; object-fit: cover; filter: grayscale(1) contrast(1.15); }
+  .project-page__gallery figure { min-width: 0; }
+  .project-page__gallery figcaption { padding: 8px var(--gutter); font: 500 12px/1.4 var(--font-body); }
+  .project-page__quote { max-width: 60ch; margin: 0 auto; padding: clamp(48px, 8vw, 88px) var(--gutter); border: 0; }
+  .project-page__quote p { font: 800 clamp(1.8rem, 5vw, 3.5rem)/.98 var(--font-chunky); letter-spacing: -.035em; }
+  .project-page__quote :global(.meta-label) { margin-top: 22px; }
+  .next-project { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: clamp(48px, 8vw, 96px) var(--gutter); background: var(--red); color: var(--black); }
+  .next-project__title { max-width: 100%; color: var(--black); font: 400 var(--fs-h1)/.84 var(--font-condensed); text-transform: uppercase; text-decoration: none; overflow-wrap: anywhere; }
+  .next-project__title:focus-visible { outline-color: var(--black); }
+  @media (min-width: 640px) { .project-page__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .project-page__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    .project-page__cover :global(img) { aspect-ratio: 16 / 9; }
+    .project-page__cover-placeholder { aspect-ratio: 16 / 9; }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+import Star4 from "./marks/Star4.astro";
+import ScriptNote from "./ScriptNote.astro";
+---
+<section class="statement" aria-labelledby="statement-title">
+  <div class="statement__inner">
+    <Star4 size="clamp(28px, 5vw, 64px)" color="var(--paper)" />
+    <h2 id="statement-title" class="distress"><slot /></h2>
+    <ScriptNote text="No ordinary ideas." rotate={5} />
+  </div>
+</section>
+<style>
+  .statement { width: 100%; overflow: hidden; background: var(--red-deep); color: var(--paper); padding: clamp(56px, 10vw, 144px) var(--gutter); }
+  .statement__inner { position: relative; max-width: var(--max); margin-inline: auto; }
+  .statement h2 { max-width: 14ch; color: var(--paper); font: 800 var(--fs-h2)/.92 var(--font-chunky); letter-spacing: -.045em; text-transform: none; }
+  .statement .script-note { position: absolute; right: 2%; bottom: -30px; color: var(--paper); }
+  @media (min-width: 480px) { .statement h2 { filter: url(#distress); } }
+  @media (max-width: 480px) { .statement .script-note { position: static; margin: 24px 0 0 42%; } }
+</style>

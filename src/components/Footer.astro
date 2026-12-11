@@ -1,0 +1,35 @@
+---
+import { site } from "../data/site";
+import MetaLabel from "./MetaLabel.astro";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <p class="site-footer__signature">SABi! <span>/</span> {year} <span>/</span> Lagos</p>
+    <nav aria-label="Footer navigation" class="site-footer__nav">
+      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+  <div class="site-footer__bottom">
+    <div class="site-footer__socials" aria-label="Social links">
+      {site.socials.filter((item) => !item.url.includes("{{")).map((item) => <a href={item.url} target="_blank" rel="noopener noreferrer"><MetaLabel label={item.label} tone="paper" /></a>)}
+    </div>
+    <div class="site-footer__contact">
+      <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href={`mailto:${site.email}`}>Email</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--black); color: var(--paper); padding: 28px var(--gutter) max(28px, env(safe-area-inset-bottom)); }
+  .site-footer__top, .site-footer__bottom { max-width: var(--max); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .site-footer__top { padding-bottom: 26px; border-bottom: 1px solid rgb(242 237 230 / 28%); }
+  .site-footer__signature { max-width: none; font: 700 13px/1.4 var(--font-body); letter-spacing: .04em; }
+  .site-footer__signature span { color: var(--red); padding-inline: 5px; }
+  .site-footer__nav, .site-footer__bottom, .site-footer__socials, .site-footer__contact { display: flex; flex-wrap: wrap; gap: 18px; }
+  .site-footer a { color: var(--paper); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
+  .site-footer a:hover { color: var(--red); }
+  .site-footer__bottom { padding-top: 18px; }
+  .site-footer__socials a, .site-footer__contact a { min-height: 36px; }
+  @media (max-width: 600px) { .site-footer__top, .site-footer__bottom { align-items: flex-start; flex-direction: column; } .site-footer__nav { gap: 8px 18px; } }
+</style>

@@ -5,6 +5,10 @@ import Hero from "../components/Hero.astro";
 import Marquee from "../components/Marquee.astro";
 import Button from "../components/Button.astro";
 import WorkGrid from "../components/WorkGrid.astro";
+import Statement from "../components/Statement.astro";
+import ServiceBlock from "../components/ServiceBlock.astro";
+import Placeholder from "../components/Placeholder.astro";
+import MetaLabel from "../components/MetaLabel.astro";
 import { getCollection } from "astro:content";
 import { buildTiles, sortProjects } from "../lib/tiles";
 
@@ -18,11 +22,30 @@ const workTiles = buildTiles(featuredProjects, site.gridMarkEvery);
   <section class="selected-work" aria-labelledby="selected-work-title">
     <div class="selected-work__heading">
       <h2 id="selected-work-title">Selected work</h2>
-      <span class="selected-work__count">01 / {String(featuredProjects.length).padStart(2, "0")}</span>
+      <MetaLabel label={`01 / ${String(featuredProjects.length).padStart(2, "0")}`} tone="black" />
     </div>
     <WorkGrid tiles={workTiles} />
     <div class="selected-work__action">
       <Button href="/work">See the work</Button>
+    </div>
+  </section>
+  <Statement>{{STATEMENT}}</Statement>
+  <section class="services" aria-labelledby="services-title">
+    <div class="services__heading">
+      <MetaLabel label="What I do" tone="black" />
+      <h2 id="services-title">Good ideas.<br />Made real.</h2>
+    </div>
+    <div class="services__grid">
+      {site.services.map((service) => <ServiceBlock title={service.title} text={service.text} />)}
+    </div>
+  </section>
+  <section class="about-teaser" aria-labelledby="about-teaser-title">
+    <div class="about-teaser__image"><Placeholder ratio="4:5" label="PORTRAIT 4:5" /></div>
+    <div class="about-teaser__copy">
+      <MetaLabel label="A little about me" tone="gray" />
+      <h2 id="about-teaser-title">Ideas with<br />a point of view.</h2>
+      <p>{{ABOUT_TEASER}}</p>
+      <Button href="/about">More about me</Button>
     </div>
   </section>
 </Base>
@@ -30,6 +53,21 @@ const workTiles = buildTiles(featuredProjects, site.gridMarkEvery);
   .selected-work { background: var(--paper); color: var(--black); padding-top: clamp(40px, 7vw, 88px); }
   .selected-work__heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 0 var(--gutter) 24px; }
   .selected-work__heading h2 { font: 400 var(--fs-h2)/.86 var(--font-condensed); text-transform: uppercase; }
-  .selected-work__count { padding-bottom: 5px; font: 700 12px/1 var(--font-body); letter-spacing: .08em; }
   .selected-work__action { display: flex; justify-content: center; padding: 36px var(--gutter) 56px; }
+  .services { background: var(--paper); color: var(--black); padding: clamp(56px, 9vw, 112px) var(--gutter); }
+  .services__heading, .services__grid { max-width: var(--max); margin-inline: auto; }
+  .services__heading { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: clamp(32px, 6vw, 64px); }
+  .services__heading h2 { font: 800 var(--fs-h2)/.92 var(--font-chunky); letter-spacing: -.04em; text-transform: none; }
+  .services__grid { display: grid; grid-template-columns: 1fr; gap: 38px; }
+  .about-teaser { display: grid; grid-template-columns: 1fr; background: var(--black); color: var(--paper); }
+  .about-teaser__image { min-width: 0; max-height: 680px; overflow: hidden; }
+  .about-teaser__image :global(.placeholder) { height: 100%; min-height: 360px; }
+  .about-teaser__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; padding: clamp(36px, 7vw, 88px) var(--gutter); }
+  .about-teaser__copy h2 { font: 400 var(--fs-h2)/.86 var(--font-condensed); }
+  .about-teaser__copy p { color: var(--paper); max-width: 42ch; }
+  @media (min-width: 640px) {
+    .services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
+    .about-teaser { grid-template-columns: 1fr 1fr; }
+    .about-teaser__image { min-height: 480px; }
+  }
 </style>

@@ -1,0 +1,16 @@
+---
+import Scribble from "./marks/Scribble.astro";
+interface Props { title: string; text: string; }
+const { title, text } = Astro.props;
+---
+<article class="service-block">
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <Scribble size="76px" color="var(--red)" />
+</article>
+<style>
+  .service-block { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+  .service-block h3 { color: var(--black); font: 800 var(--fs-h3)/1.05 var(--font-chunky); }
+  .service-block p { color: var(--black); font: 400 var(--fs-body)/1.5 var(--font-body); }
+  .service-block :global(svg) { width: 76px; height: 18px; margin-top: 2px; }
+</style>
