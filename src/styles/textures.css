@@ -1,0 +1,19 @@
+.halftone {
+  background-image: radial-gradient(circle, rgba(0, 0, 0, .35) 1px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+
+@media (min-width: 480px) {
+  .distress {
+    filter: url("#distress");
+  }
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: url("/grain.webp") repeat;
+  opacity: .15;
+  pointer-events: none;
+}

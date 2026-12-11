@@ -1,12 +1,11 @@
 ---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SABi!</title>
-  </head>
-  <body>
-    <h1>SABi!</h1>
-  </body>
-</html>
+
+<Base title={site.tagline} description="{{META_DESCRIPTION}}" path="/">
+  <section class="container" aria-labelledby="home-title">
+    <h1 id="home-title">SABi!</h1>
+    <p>Design that hits.</p>
+  </section>
+</Base>

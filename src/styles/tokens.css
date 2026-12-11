@@ -1,0 +1,36 @@
+:root {
+  /* color */
+  --red: #FF2A00;
+  --red-deep: #B30000;
+  --black: #000000;
+  --paper: #F2EDE6;
+  --gray: #8A8A8A;
+
+  /* type */
+  --font-condensed: "Anton", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-chunky: "Bricolage Grotesque", "Archivo Black", system-ui, sans-serif;
+  --font-script: "Reenie Beanie", "Caveat", cursive;
+  --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+
+  /* fluid type scale */
+  --fs-hero: clamp(4.5rem, 24vw, 22rem);
+  --fs-h1: clamp(3rem, 14vw, 9rem);
+  --fs-h2: clamp(2.2rem, 9vw, 5.5rem);
+  --fs-h3: clamp(1.4rem, 4vw, 2rem);
+  --fs-body: 1.0625rem;
+  --fs-meta: 0.8125rem;
+  --fs-script: 1.4rem;
+
+  /* spacing (4px base) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: 64px; --s8: 96px;
+
+  /* layout */
+  --max: 1280px;
+  --gutter: clamp(14px, 4vw, 40px);
+  --tap: 48px;
+
+  /* motion */
+  --ease-slam: cubic-bezier(.2,.9,.1,1);
+  --dur-fast: 120ms;
+  --dur-med: 280ms;
+}

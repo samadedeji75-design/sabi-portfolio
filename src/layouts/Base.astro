@@ -1,0 +1,49 @@
+---
+import { site } from "../data/site";
+import GrainOverlay from "../components/GrainOverlay.astro";
+import SvgFilters from "../components/SvgFilters.astro";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/textures.css";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  type?: "website" | "article";
+}
+
+const {
+  title,
+  description,
+  path,
+  image,
+  type = "website",
+} = Astro.props;
+const canonical = new URL(path, site.url);
+const socialImage = image ? new URL(image, site.url) : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{site.name} | {title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.toString()} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- seo: phase 7 -->
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SvgFilters />
+    <GrainOverlay />
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
