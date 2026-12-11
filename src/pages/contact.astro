@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import Button from "../components/Button.astro";
+import MetaLabel from "../components/MetaLabel.astro";
+const description = "Contact SABi! about a design project, collaboration or creative brief.";
+const socials = site.socials.filter((social) => !social.url.includes("{{"));
+const hasEmail = !site.email.includes("{{");
+const hasWhatsApp = !site.whatsapp.includes("{{");
+---
+<Base title="Contact" description={description} path="/contact" showContactBlock={false}>
+  <section class="contact-page" aria-labelledby="contact-title">
+    <div class="contact-page__inner">
+      <MetaLabel label="HAVE A PROJECT IN MIND?" tone="gray" />
+      <h1 id="contact-title">Contact<span>.</span></h1>
+      <p class="contact-page__intro">{"{{CONTACT_INTRO}}"}</p>
+      <div class="contact-page__actions">
+        {hasWhatsApp && <Button href={site.whatsapp} external>WhatsApp me</Button>}
+        {hasEmail && <Button href={`mailto:${site.email}`} variant="paper">Email me</Button>}
+      </div>
+      <div class="contact-page__details">
+        <div><MetaLabel label="LOCATION" tone="gray" /><p>{site.location}</p></div>
+        {hasEmail && <div><MetaLabel label="EMAIL" tone="gray" /><a href={`mailto:${site.email}`}>{site.email}</a></div>}
+        {socials.length > 0 && <div><MetaLabel label="ELSEWHERE" tone="gray" /><ul>{socials.map((social) => <li><a href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a></li>)}</ul></div>}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact-page { min-height: 70vh; display: flex; align-items: center; background: var(--black); color: var(--paper); padding: clamp(56px, 10vw, 120px) var(--gutter); }
+  .contact-page__inner { width: 100%; max-width: var(--max); margin-inline: auto; }
+  .contact-page h1 { margin-top: 22px; font: 400 var(--fs-hero)/.78 var(--font-condensed); overflow-wrap: anywhere; }
+  .contact-page h1 span { color: var(--red); }
+  .contact-page__intro { margin-top: 28px; max-width: 54ch; }
+  .contact-page__actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 34px; }
+  .contact-page__details { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: clamp(56px, 9vw, 104px); padding-top: 24px; border-top: 1px solid rgb(242 237 230 / 28%); }
+  .contact-page__details p, .contact-page__details a { display: inline-flex; min-height: 48px; align-items: center; color: var(--paper); text-decoration: none; }
+  .contact-page__details > div > .meta-label { margin-bottom: 8px; }
+  .contact-page__details ul { display: flex; flex-wrap: wrap; gap: 18px; padding: 0; list-style: none; }
+  .contact-page__details a:hover { color: var(--red); }
+  @media (min-width: 640px) { .contact-page__details { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

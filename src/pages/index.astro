@@ -15,8 +15,20 @@ import { buildTiles, sortProjects } from "../lib/tiles";
 const projects = sortProjects(await getCollection("projects"));
 const featuredProjects = projects.filter((project) => project.data.featured);
 const workTiles = buildTiles(featuredProjects, site.gridMarkEvery);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  sameAs: site.socials.filter((social) => !social.url.includes("{{")).map((social) => social.url),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lagos",
+    addressCountry: "NG",
+  },
+};
 ---
-<Base title={site.tagline} description="{{META_DESCRIPTION}}" path="/">
+<Base title={site.tagline} description="{{META_DESCRIPTION}}" path="/" structuredData={structuredData}>
   <Hero words={site.heroWords} />
   <Marquee words={site.marquee} />
   <section class="selected-work" aria-labelledby="selected-work-title">

@@ -15,6 +15,9 @@ interface Props {
   path: string;
   image?: string;
   type?: "website" | "article";
+  showContactBlock?: boolean;
+  noIndex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
 const {
@@ -23,9 +26,15 @@ const {
   path,
   image,
   type = "website",
+  showContactBlock = true,
+  noIndex = false,
+  structuredData,
 } = Astro.props;
 const canonical = new URL(path, site.url);
-const socialImage = image ? new URL(image, site.url) : undefined;
+const socialImage = new URL(image || "/og-default.jpg", site.url);
+const structuredDataJson = structuredData
+  ? JSON.stringify(structuredData).replace(/</g, "\\u003c")
+  : undefined;
 ---
 <!doctype html>
 <html lang="en" class="no-js">
@@ -34,10 +43,23 @@ const socialImage = image ? new URL(image, site.url) : undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{site.name} | {title}</title>
     <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical.toString()} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- seo: phase 7 -->
+    <meta property="og:title" content={`${site.name} | ${title}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta property="og:image" content={socialImage.toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${site.name} | ${title}`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage.toString()} />
+    {structuredDataJson && <script type="application/ld+json" set:html={structuredDataJson} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,6 +70,7 @@ const socialImage = image ? new URL(image, site.url) : undefined;
     <main id="main">
       <slot />
     </main>
-    <slot name="footer" />
+    {showContactBlock && <ContactBlock />}
+    <slot name="footer"><Footer /></slot>
   </body>
 </html>

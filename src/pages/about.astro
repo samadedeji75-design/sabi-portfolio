@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import Placeholder from "../components/Placeholder.astro";
+import MetaLabel from "../components/MetaLabel.astro";
+import Button from "../components/Button.astro";
+const description = "Get to know the person and process behind SABi! design work.";
+const steps = ["{{STEP_1}}", "{{STEP_2}}", "{{STEP_3}}"];
+const tools = ["Photoshop", "Illustrator", "Figma"];
+---
+<Base title="About" description={description} path="/about">
+  <article class="about-page">
+    <header class="about-page__heading">
+      <MetaLabel label="THE PERSON BEHIND THE WORK" tone="gray" />
+      <h1>About<span>.</span></h1>
+    </header>
+    <div class="about-page__intro">
+      <div class="about-page__portrait"><Placeholder ratio="4:5" label="PORTRAIT 4:5" /></div>
+      <div class="about-page__bio">
+        <h2>A little about me.</h2>
+        <p>{"{{BIO}}"}</p>
+      </div>
+    </div>
+    <section class="about-page__process" aria-labelledby="process-title">
+      <MetaLabel label="THE APPROACH" tone="paper" />
+      <h2 id="process-title">How I work.</h2>
+      <ol>
+        {steps.map((step, index) => <li><span class="about-page__step-number">0{index + 1}</span><p>{step}</p></li>)}
+      </ol>
+    </section>
+    <section class="about-page__tools" aria-labelledby="tools-title">
+      <MetaLabel label="THE TOOLKIT" tone="black" />
+      <h2 id="tools-title">Tools of the trade.</h2>
+      <ul>{tools.map((tool) => <li>{tool}</li>)}</ul>
+      <p class="about-page__tools-note">{"{{TOOLS}}"}</p>
+    </section>
+    <div class="about-page__contact-link"><Button href="/contact">Get in touch</Button></div>
+  </article>
+</Base>
+<style>
+  .about-page { background: var(--black); color: var(--paper); }
+  .about-page__heading { max-width: var(--max); margin-inline: auto; padding: clamp(48px, 9vw, 112px) var(--gutter) 36px; }
+  .about-page__heading h1 { margin-top: 18px; font: 400 var(--fs-hero)/.78 var(--font-condensed); }
+  .about-page__heading h1 span { color: var(--red); }
+  .about-page__intro { display: grid; grid-template-columns: 1fr; background: var(--paper); color: var(--black); }
+  .about-page__portrait { min-width: 0; overflow: hidden; }
+  .about-page__portrait :global(.placeholder) { min-height: 360px; height: 100%; }
+  .about-page__bio { display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 7vw, 88px) var(--gutter); }
+  .about-page__bio h2, .about-page__process h2, .about-page__tools h2 { font: 800 var(--fs-h2)/.9 var(--font-chunky); text-transform: none; }
+  .about-page__bio p { margin-top: 24px; max-width: 52ch; }
+  .about-page__process, .about-page__tools { max-width: var(--max); margin-inline: auto; padding: clamp(56px, 9vw, 104px) var(--gutter); }
+  .about-page__process h2, .about-page__tools h2 { margin-top: 18px; }
+  .about-page__process ol { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 40px; padding: 0; list-style: none; }
+  .about-page__process li { border-top: 1px solid rgb(242 237 230 / 35%); padding-top: 16px; }
+  .about-page__step-number { display: block; margin-bottom: 12px; color: var(--red); font: 400 2rem/1 var(--font-condensed); }
+  .about-page__process li p { overflow-wrap: anywhere; }
+  .about-page__tools { background: var(--paper); color: var(--black); max-width: none; }
+  .about-page__tools > * { max-width: var(--max); margin-inline: auto; }
+  .about-page__tools ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding: 0; list-style: none; }
+  .about-page__tools li { min-height: 48px; display: inline-flex; align-items: center; padding: 0 18px; border: 2px solid var(--black); font: 700 14px/1 var(--font-body); }
+  .about-page__tools-note { margin-top: 14px; font: 500 12px/1.3 var(--font-body); }
+  .about-page__contact-link { display: flex; justify-content: center; padding: 36px var(--gutter) 64px; }
+  @media (min-width: 640px) {
+    .about-page__intro { grid-template-columns: 1fr 1fr; }
+    .about-page__portrait { min-height: 520px; }
+    .about-page__process ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+</style>

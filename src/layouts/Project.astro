@@ -1,6 +1,6 @@
 ---
 import Base from "./Base.astro";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import Placeholder from "../components/Placeholder.astro";
 import MetaLabel from "../components/MetaLabel.astro";
 import Button from "../components/Button.astro";
@@ -21,8 +21,19 @@ const facts = [
   { label: "Year", value: String(project.year) },
 ].filter((fact) => fact.value && !fact.value.includes("{{"));
 const quote = project.quote && !project.quote.text.includes("{{") ? project.quote : undefined;
+const socialImage = project.cover
+  ? await getImage({ src: project.cover, width: 1200, height: 630, format: "jpg" })
+  : undefined;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: project.title,
+  description: project.summary.includes("{{") ? undefined : project.summary,
+  dateCreated: String(project.year),
+  creator: { "@type": "Organization", name: site.name, url: site.url },
+};
 ---
-<Base title={project.title} description={project.summary} path={`/work/${entry.id}`} image={undefined} type="article">
+<Base title={project.title} description={project.summary} path={`/work/${entry.id}`} image={socialImage?.src} type="article" structuredData={structuredData}>
   <article class="project-page">
     <div class="project-page__meta">
       <MetaLabel label={`PROJECT ${project.number} / ${project.year} / ${project.category}`} tone="gray" rule />

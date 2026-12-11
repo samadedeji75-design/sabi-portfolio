@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import WorkGrid from "../../components/WorkGrid.astro";
+import MetaLabel from "../../components/MetaLabel.astro";
+import { site } from "../../data/site";
+import { buildTiles, sortProjects } from "../../lib/tiles";
+
+const projects = sortProjects(await getCollection("projects"));
+const tiles = buildTiles(projects, site.gridMarkEvery);
+const description = "A selection of graphic design, identity, packaging and visual projects by SABi!.";
+---
+<Base title="Work" description={description} path="/work">
+  <section class="work-page" aria-labelledby="work-title">
+    <header class="work-page__heading">
+      <MetaLabel label={`${String(projects.length).padStart(2, "0")} PROJECTS / SELECTED WORK`} tone="black" />
+      <h1 id="work-title">Work<span>.</span></h1>
+      <p>A closer look at the ideas and projects.</p>
+    </header>
+    <WorkGrid tiles={tiles} />
+  </section>
+</Base>
+<style>
+  .work-page { background: var(--paper); color: var(--black); }
+  .work-page__heading { max-width: var(--max); margin-inline: auto; padding: clamp(48px, 9vw, 112px) var(--gutter) clamp(28px, 5vw, 56px); }
+  .work-page__heading h1 { margin-top: 18px; font: 400 var(--fs-hero)/.78 var(--font-condensed); overflow-wrap: anywhere; }
+  .work-page__heading h1 span { color: var(--red); }
+  .work-page__heading p { margin-top: 24px; font: 500 var(--fs-body)/1.5 var(--font-body); }
+</style>

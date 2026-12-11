@@ -19,7 +19,7 @@ import MetaLabel from "./MetaLabel.astro";
       <Button href={`mailto:${site.email}`} variant="paper">Email me</Button>
     </div>
     <div class="mobile-menu__socials" aria-label="Social links">
-      {site.socials.map((social) => <a href={social.url} target="_blank" rel="noopener"><MetaLabel label={social.label} tone="gray" /></a>)}
+      {site.socials.filter((social) => !social.url.includes("{{")).map((social) => <a href={social.url} target="_blank" rel="noopener noreferrer"><MetaLabel label={social.label} tone="gray" /></a>)}
     </div>
   </div>
 </div>
