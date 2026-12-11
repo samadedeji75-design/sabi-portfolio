@@ -2,6 +2,7 @@
 import { site } from "../data/site";
 import GrainOverlay from "../components/GrainOverlay.astro";
 import SvgFilters from "../components/SvgFilters.astro";
+import Header from "../components/Header.astro";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/textures.css";
@@ -25,7 +26,7 @@ const canonical = new URL(path, site.url);
 const socialImage = image ? new URL(image, site.url) : undefined;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -40,6 +41,7 @@ const socialImage = image ? new URL(image, site.url) : undefined;
     <a class="skip-link" href="#main">Skip to content</a>
     <SvgFilters />
     <GrainOverlay />
+    <Header />
     <slot name="header" />
     <main id="main">
       <slot />

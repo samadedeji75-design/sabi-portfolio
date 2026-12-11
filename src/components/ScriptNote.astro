@@ -1,0 +1,8 @@
+---
+interface Props { text: string; rotate?: number; decorative?: boolean; }
+const { text, rotate = -6, decorative = true } = Astro.props;
+---
+<span class="script-note" style={`--note-rotate: ${rotate}deg`} aria-hidden={decorative ? "true" : undefined}>{text}</span>
+<style>
+  .script-note { display: inline-block; color: var(--red); font: 400 var(--fs-script)/1 var(--font-script); transform: rotate(var(--note-rotate)); }
+</style>

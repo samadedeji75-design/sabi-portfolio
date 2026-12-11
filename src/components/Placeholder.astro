@@ -1,0 +1,52 @@
+---
+interface Props {
+  ratio?: string;
+  tone?: "gray" | "red" | "black";
+  label?: string;
+}
+const { ratio = "4:5", tone = "gray", label } = Astro.props;
+const [width, height] = ratio.split(":").map(Number);
+const aspectRatio = width > 0 && height > 0 ? `${width} / ${height}` : "4 / 5";
+const meta = label ?? `IMG ${ratio}`;
+---
+<div class={`placeholder placeholder--${tone}`} style={`--placeholder-ratio: ${aspectRatio}`} aria-hidden="true">
+  <span class="placeholder__cross"></span>
+  <span class="placeholder__label">{meta}</span>
+</div>
+
+<style>
+  .placeholder {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: var(--placeholder-ratio);
+    overflow: hidden;
+    background: var(--gray);
+  }
+  .placeholder--red { background: var(--red); }
+  .placeholder--black { background: var(--black); }
+  .placeholder__cross {
+    position: absolute;
+    inset: 8%;
+    border: 1px solid rgb(0 0 0 / 24%);
+  }
+  .placeholder__cross::before,
+  .placeholder__cross::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, transparent calc(50% - .5px), rgb(0 0 0 / 18%) 50%, transparent calc(50% + .5px));
+  }
+  .placeholder__cross::after {
+    transform: scaleX(-1);
+  }
+  .placeholder__label {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    color: var(--black);
+    font: 700 11px/1 var(--font-body);
+    letter-spacing: .06em;
+  }
+  .placeholder--black .placeholder__label { color: var(--paper); }
+</style>

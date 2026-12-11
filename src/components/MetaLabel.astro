@@ -1,0 +1,12 @@
+---
+interface Props { label: string; tone?: "gray" | "paper" | "red"; rule?: boolean; }
+const { label, tone = "gray", rule = false } = Astro.props;
+---
+<span class={`meta-label meta-label--${tone}`}><span>{label}</span>{rule && <span class="meta-label__rule" aria-hidden="true"></span>}</span>
+<style>
+  .meta-label { display: inline-flex; align-items: center; gap: 12px; font: 700 13px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+  .meta-label--gray { color: var(--gray); }
+  .meta-label--paper { color: var(--paper); }
+  .meta-label--red { color: var(--red); }
+  .meta-label__rule { display: inline-block; width: 32px; height: 1px; background: currentColor; opacity: .7; }
+</style>

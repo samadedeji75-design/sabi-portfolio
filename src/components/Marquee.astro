@@ -1,0 +1,19 @@
+---
+interface Props { words: readonly string[]; }
+const { words } = Astro.props;
+---
+<div class="marquee" aria-label={words.join(", ")}>
+  <div class="marquee__track">
+    <div class="marquee__group">{words.map((word) => <span>{word}<b aria-hidden="true">✳</b></span>)}</div>
+    <div class="marquee__group" aria-hidden="true">{words.map((word) => <span>{word}<b>✳</b></span>)}</div>
+  </div>
+</div>
+<style>
+  .marquee { overflow: hidden; width: 100%; padding: 15px 0 18px; background: var(--black); color: var(--red); }
+  .marquee__track { display: flex; width: max-content; }
+  .marquee__group { display: flex; flex: none; align-items: center; gap: clamp(18px, 3vw, 44px); padding-right: clamp(18px, 3vw, 44px); white-space: nowrap; font: 400 clamp(1.5rem, 4.8vw, 3.2rem)/1 var(--font-condensed); text-transform: uppercase; }
+  .marquee__group span { display: inline-flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+  .marquee__group b { color: var(--paper); font: 400 .55em/1 var(--font-body); }
+  @media (prefers-reduced-motion: no-preference) { .marquee__track { animation: marquee-scroll 25s linear infinite; } @keyframes marquee-scroll { to { transform: translateX(-50%); } } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { width: 100%; flex-wrap: wrap; } .marquee__group { flex-wrap: wrap; white-space: normal; } .marquee__group[aria-hidden="true"] { display: none; } }
+</style>

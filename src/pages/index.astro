@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import { site } from "../data/site";
+import Hero from "../components/Hero.astro";
+import Marquee from "../components/Marquee.astro";
 ---
 
 <Base title={site.tagline} description="{{META_DESCRIPTION}}" path="/">
-  <section class="container" aria-labelledby="home-title">
-    <h1 id="home-title">SABi!</h1>
-    <p>Design that hits.</p>
-  </section>
+  <Hero words={site.heroWords} label="SABi! DESIGN STUDIO" note="{{HERO_NOTE}}" />
+  <Marquee words={site.marquee} />
 </Base>
