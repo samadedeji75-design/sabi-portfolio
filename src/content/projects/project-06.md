@@ -5,6 +5,8 @@ year: 2026
 category: "Album art"
 summary: "{{ONE_LINE_SUMMARY}}"
 tile: "photo"
+cover: "./images/project-06-album-art-reference.webp"
+coverAlt: "Nine-panel experimental music and youth-culture graphic collage in red, black and white."
 featured: true
 order: 6
 ---

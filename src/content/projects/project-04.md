@@ -5,6 +5,8 @@ year: 2026
 category: "Flyers"
 summary: "{{ONE_LINE_SUMMARY}}"
 tile: "photo"
+cover: "./images/project-04-flyer-reference.webp"
+coverAlt: "Distressed red and cream editorial poster with monochrome photographic collage and hand-drawn star marks."
 featured: true
 order: 4
 ---

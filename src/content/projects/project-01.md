@@ -5,6 +5,8 @@ year: 2026
 category: "Branding"
 summary: "{{ONE_LINE_SUMMARY}}"
 tile: "photo"
+cover: "./images/project-01-branding-reference.jpeg"
+coverAlt: "Black-and-white portrait poster with oversized vivid red condensed Creative Agency typography."
 featured: true
 order: 1
 ---
