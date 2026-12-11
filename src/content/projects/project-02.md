@@ -4,7 +4,9 @@ number: "02"
 year: 2026
 category: "Packaging"
 summary: "{{ONE_LINE_SUMMARY}}"
-tile: "type"
+tile: "photo"
+cover: "./images/project-02-generated.jpg"
+coverAlt: "Minimal premium packaging concept featuring a cream rejig. tote bag with bold red graphic branding."
 featured: true
 order: 2
 ---

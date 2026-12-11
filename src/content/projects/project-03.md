@@ -4,7 +4,9 @@ number: "03"
 year: 2026
 category: "Mascots"
 summary: "{{ONE_LINE_SUMMARY}}"
-tile: "red"
+tile: "photo"
+cover: "./images/project-03-generated.jpg"
+coverAlt: "Friendly illustrated young mascot in traditional red patterned clothing and coral bead accessories."
 featured: true
 order: 3
 ---

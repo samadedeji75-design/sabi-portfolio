@@ -4,7 +4,9 @@ number: "05"
 year: 2026
 category: "Social"
 summary: "{{ONE_LINE_SUMMARY}}"
-tile: "mark"
+tile: "photo"
+cover: "./images/project-05-generated.jpg"
+coverAlt: "Social media campaign mockup displayed on a smartphone with a bold rejig. creative post."
 featured: true
 order: 5
 ---

@@ -4,7 +4,9 @@ number: "08"
 year: 2026
 category: "Packaging"
 summary: "{{ONE_LINE_SUMMARY}}"
-tile: "red"
+tile: "photo"
+cover: "./images/project-08-generated.jpg"
+coverAlt: "Cream and red beverage can packaging concept against a vivid red studio background."
 featured: true
 order: 8
 ---
