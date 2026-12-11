@@ -1,0 +1,8 @@
+---
+interface Props { size?: string | number; color?: string; }
+const { size = "100%", color = "currentColor" } = Astro.props;
+---
+<svg viewBox="0 0 120 100" width={size} height={size} style={`color: ${color}`} aria-hidden="true" focusable="false"><path fill="currentColor" d="m38 12 8-10 7 12 12-8 1 15 15-2-8 14 13 8-16 5-1 15-12-9-10 12-3-16-16 1 10-13-10-10 16-2Zm12 38 14 2 12 16 24 5-3 9-31-4-16-14-11 13-25 11-5-8 22-15Zm-6-1-9 17-20 7-4-8 15-11 7-16Z"/></svg>
+<style>
+  svg { display: block; color: var(--mark-color, currentColor); }
+</style>

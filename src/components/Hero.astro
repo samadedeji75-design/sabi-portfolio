@@ -2,7 +2,7 @@
 import Placeholder from "./Placeholder.astro";
 import MetaLabel from "./MetaLabel.astro";
 import ScriptNote from "./ScriptNote.astro";
-interface Props { words: readonly string[]; label: string; note: string; }
+interface Props { words: readonly string[]; label?: string; note?: string; }
 const { words, label, note } = Astro.props;
 ---
 <section class="hero" aria-label="Introduction">
@@ -10,7 +10,7 @@ const { words, label, note } = Astro.props;
     <div class="hero__mobile-image"><Placeholder ratio="4:5" /></div>
     <div class="hero__desktop-image"><Placeholder ratio="16:9" /></div>
   </div>
-  <div class="hero__meta"><MetaLabel label={label} tone="red" /><ScriptNote text={note} rotate={-7} /></div>
+  {(label || note) && <div class="hero__meta">{label && <MetaLabel label={label} tone="red" />}{note && <ScriptNote text={note} rotate={-7} />}</div>}
   <h1 class="hero__title">
     {words.map((word, index) => <span class:list={["hero__word", index % 2 === 0 ? "hero__word--red" : "hero__word--paper", "distress"]} style={`--word-index: ${index}`}>{word}</span>)}
   </h1>

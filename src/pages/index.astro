@@ -3,9 +3,33 @@ import Base from "../layouts/Base.astro";
 import { site } from "../data/site";
 import Hero from "../components/Hero.astro";
 import Marquee from "../components/Marquee.astro";
----
+import Button from "../components/Button.astro";
+import WorkGrid from "../components/WorkGrid.astro";
+import { getCollection } from "astro:content";
+import { buildTiles, sortProjects } from "../lib/tiles";
 
+const projects = sortProjects(await getCollection("projects"));
+const featuredProjects = projects.filter((project) => project.data.featured);
+const workTiles = buildTiles(featuredProjects, site.gridMarkEvery);
+---
 <Base title={site.tagline} description="{{META_DESCRIPTION}}" path="/">
-  <Hero words={site.heroWords} label="SABi! DESIGN STUDIO" note="{{HERO_NOTE}}" />
+  <Hero words={site.heroWords} />
   <Marquee words={site.marquee} />
+  <section class="selected-work" aria-labelledby="selected-work-title">
+    <div class="selected-work__heading">
+      <h2 id="selected-work-title">Selected work</h2>
+      <span class="selected-work__count">01 / {String(featuredProjects.length).padStart(2, "0")}</span>
+    </div>
+    <WorkGrid tiles={workTiles} />
+    <div class="selected-work__action">
+      <Button href="/work">See the work</Button>
+    </div>
+  </section>
 </Base>
+<style>
+  .selected-work { background: var(--paper); color: var(--black); padding-top: clamp(40px, 7vw, 88px); }
+  .selected-work__heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 0 var(--gutter) 24px; }
+  .selected-work__heading h2 { font: 400 var(--fs-h2)/.86 var(--font-condensed); text-transform: uppercase; }
+  .selected-work__count { padding-bottom: 5px; font: 700 12px/1 var(--font-body); letter-spacing: .08em; }
+  .selected-work__action { display: flex; justify-content: center; padding: 36px var(--gutter) 56px; }
+</style>

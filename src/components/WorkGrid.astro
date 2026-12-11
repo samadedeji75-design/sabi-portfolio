@@ -1,0 +1,23 @@
+---
+import WorkTile from "./WorkTile.astro";
+import type { Tile } from "../lib/tiles";
+interface Props { tiles: Tile[]; }
+const { tiles } = Astro.props;
+---
+<div class="work-grid">
+  {tiles.map((tile) => <WorkTile tile={tile} />)}
+</div>
+<style>
+  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; width: 100%; }
+  .work-grid :global(.f-c2) { display: block; }
+  @media (min-width: 640px) {
+    .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .work-grid :global(.work-tile--filler) { display: none; }
+    .work-grid :global(.f-c3) { display: block; }
+  }
+  @media (min-width: 1024px) {
+    .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .work-grid :global(.work-tile--filler) { display: none; }
+    .work-grid :global(.f-c4) { display: block; }
+  }
+</style>
