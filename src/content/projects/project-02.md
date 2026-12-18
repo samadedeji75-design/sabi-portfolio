@@ -1,26 +1,48 @@
 ---
-title: "rejig. Tote"
+title: "rejig. Activewear Collection"
 number: "02"
 year: 2026
-category: "Packaging"
-summary: "A cream tote bag with a cropped red R, built so the brand reads from across the street."
+category: "Branding"
+summary: "Faith-led activewear capsule pairing curved colour-block cuts with bold back typography across 2D flats and 3D mockups."
 tile: "photo"
-cover: "./images/project-02-generated.jpg"
-coverAlt: "Minimal premium packaging concept featuring a cream rejig. tote bag with bold red graphic branding."
+cover: "./images/project-02-cover.webp"
+coverAlt: "Three-panel showcase of black matte mannequins wearing the rejig. off-white and charcoal set, the cream and dark brown set, and the white quarter-zip with cuffed joggers."
+gallery:
+  - src: "./images/project-02-3d-charcoal-set.webp"
+    alt: "Black matte mannequins wearing the front and back of the off-white and charcoal colour-blocked tee and wide-leg sweatpants set."
+  - src: "./images/project-02-3d-earth-set.webp"
+    alt: "Black matte mannequins wearing the front and back of the cream, taupe, and dark brown colour-blocked tee and wide-leg sweatpants set."
+  - src: "./images/project-02-3d-womens-zip.webp"
+    alt: "Black matte mannequins wearing the fitted white quarter-zip athletic top with rust-brown back lettering and charcoal-paneled cuffed joggers."
+  - src: "./images/project-02-2d-flat-tee.webp"
+    alt: "2D technical flat sketch showing front and back views of the off-white, medium grey, and charcoal colour-blocked t-shirt."
+  - src: "./images/project-02-athletic-tee-mockup.webp"
+    alt: "Grey-backdrop flat-lay mockup showing front and back views of the colour-blocked athletic t-shirt with brush-lettered Acts 17:28 back print."
+  - src: "./images/project-02-dual-tee-mockup.webp"
+    alt: "Grey-backdrop flat-lay mockup showing front and back views of the minimalist off-white tee with a charcoal collar and rust-brown Philippians 4:13 back print."
+  - src: "./images/project-02-womens-zip-mockup.webp"
+    alt: "Grey-backdrop flat-lay mockup showing front and back views of the fitted white quarter-zip athletic top with rust-brown I CAN! back lettering."
+  - src: "./images/project-02-colourblock-wide-pants.webp"
+    alt: "Grey-backdrop flat-lay mockup showing front and back views of the off-white wide-leg sweatpants with layered grey and charcoal curved side panels."
+  - src: "./images/project-02-charcoal-wide-pants.webp"
+    alt: "Grey-backdrop flat-lay mockup showing front and back views of the off-white wide-leg sweatpants with solid charcoal curved side panels."
+  - src: "./images/project-02-cuffed-joggers.webp"
+    alt: "Grey-backdrop flat-lay mockup showing front and back views of the off-white cuffed joggers with tapered charcoal side panels."
 featured: true
 order: 2
-client: "Self-initiated concept"
-role: "Packaging and brand application"
+client: "rejig."
+role: "Apparel design and 3D visualization"
+tools: ["Illustrator", "Photoshop"]
 ---
 
 ## The brief
-A self-initiated packaging concept: design a tote bag for the rejig. brand that works as everyday packaging and as a walking billboard. It had to feel premium without being fussy.
+rejig. needed an activewear collection built around faith, movement, and purpose. The goal was to create pieces that feel bold and structured enough for streetwear while keeping the graphics clear, legible, and grounded in scripture.
 
 ## The process
-I started with the letter R and cropped it huge so the mark carries the bag from a distance. The small lowercase wordmark sits low and quiet in the corner, so there are two scales of branding on one surface. The red handles repeat the red of the mark, so the whole bag feels like one decision.
+The first thing that hits you is the curved side paneling. I used sweeping cuts across the tees and sweatpants to guide the eye down the body and build a sense of motion. I started from clean 2D flat sketches, pairing off-white bases with layered grey and charcoal blocks, then built a warm cream and dark brown colorway alongside fitted women's quarter-zip tops and cuffed joggers.
 
 ## The final
-The final bag is cream with a cropped red R, a small rejig. wordmark and red handles, shown on a dark stone plinth to push the premium feel.
+The front stays quiet with a small rust-brown rejig. wordmark and tagline. The back carries the weight: brush-lettered "LIVE. MOVE. BE." anchored by Acts 17:28 on the colour-blocked tees, and clean serif "I CAN!" with Philippians 4:13 on the minimalist tees and quarter-zips.
 
 ## The result
-This is a self-initiated concept, so there are no client results to report. It shows how a single oversized letter and a restrained palette can make plain packaging feel branded.
+The contrast does the heavy lifting. Dark mannequins and neutral studio backdrops let the crisp off-white fabrics, sharp seams, and rust-brown accents pop straight away. Every piece holds together as one cohesive drop, moving easily from technical flat to full 3D showcase.
