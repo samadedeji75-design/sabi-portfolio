@@ -1,29 +1,32 @@
 ---
-title: "Dream Bigger"
+title: "Tophill Realtors Logo"
 number: "01"
 year: 2026
 category: "Branding"
-summary: "A black and white portrait poster with oversized red type, built to sell an idea in one glance."
+summary: "A real estate logo: pillars forming a T and an H, under a roof whose grooves read as a hill, in cream on deep maroon."
 tile: "photo"
-cover: "./images/project-01-generated.jpg"
-coverAlt: "Black-and-white portrait branding poster with oversized red DREAM BIGGER typography."
+cover: "./images/project-01-cover.webp"
+coverAlt: "Tophill Realtors logo: a cream mark made of a roof over pillars, above the name TOPHILL and the word REALTORS, on a deep maroon background."
 gallery:
-  - src: "./images/project-01-branding-reference.jpeg"
-    alt: "Additional branding reference artwork supplied for Project 01."
+  - src: "./images/project-01-mark.webp"
+    alt: "The Tophill Realtors logo mark on its own: a cream grooved roof over pillars that form a T and an H, on deep maroon."
+  - src: "./images/project-01-mark-texture.webp"
+    alt: "The Tophill Realtors logo mark on a deep maroon background with a subtle textured pattern."
 featured: true
 order: 1
-client: "Self-initiated concept"
-role: "Art direction and typography"
+client: "Tophill Realtors"
+role: "Logo and identity design"
+tools: ["Adobe Illustrator", "Adobe Photoshop"]
 ---
 
 ## The brief
-A self-initiated poster concept: take a simple message, "Dream bigger", and make it feel like a statement instead of a slogan. It needed to read from across a room and still feel personal up close.
+Tophill Realtors is a real estate brand, and they needed a logo to match. The client asked for something professional, classy and bold. In their words, it had to be remarkable, the kind of mark people remember after one look.
 
 ## The process
-I treated the headline as the main character. The type is condensed and oversized, cropped at the edges so it feels too big for the page, which is the point. The portrait stays black and white so red is the only colour doing any talking. The lettering overlaps the subject on purpose, so the face and the words fight for the same space.
+I made a first variation, then reworked it until it felt right. The final idea hides a T and an H inside a building. The pillars stand for houses. The roof has grooves that read as a hill, a nod to the name Tophill. I drew the mark in Illustrator, then used Photoshop to set the text and arrange the layout.
 
 ## The final
-The final poster pairs a grainy black and white portrait with rough red lettering and a single brush stroke underneath. The off-white paper texture keeps it raw and printed, not digital and clean.
+The final logo is a cream mark on deep maroon: a roof over a row of pillars. The name sits underneath, with TOPHILL in a heavy sans and REALTORS in a light weight, so the name leads and the descriptor supports. Cream on maroon keeps it classy, and the sharp cut shapes keep it bold. There is also a standalone mark and a textured version.
 
 ## The result
-This is a self-initiated concept, so there are no client results to report. It shows how far a strict palette of black, white and one red can go when the typography carries the idea.
+The result is a logo that looks classy and hits hard. Cream on deep maroon, a roof over pillars, and sharp cut shapes that read clearly at any size. It works as a full lockup with the name or as a standalone mark, and it looks like a real estate brand without a cliche house icon.
