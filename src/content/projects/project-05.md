@@ -1,26 +1,32 @@
 ---
-title: "Move Different"
+title: "Bad Habits Party Flyer"
 number: "05"
 year: 2026
-category: "Social"
-summary: "A social media post for rejig. built around motion, bold type and a red slash that carries the eye."
+category: "Flyers"
+summary: "A concept party flyer in acid green and red, built on huge stacked type that shouts the event name from across a room."
 tile: "photo"
-cover: "./images/project-05-generated.jpg"
-coverAlt: "Social media campaign mockup displayed on a smartphone with a bold rejig. creative post."
+cover: "./images/project-05-cover.webp"
+coverAlt: "Bad Habits party flyer with the words BAD HABITS stacked in huge red letters on an acid green background, with the date and time at the top right."
+gallery:
+  - src: "./images/project-05-flyer.webp"
+    alt: "The full Bad Habits flyer: giant red title, date and time, a lineup of four DJs in small type, and two jokey lines at the bottom."
+  - src: "./images/project-05-details.webp"
+    alt: "Close up of the Bad Habits flyer showing the giant red title, the date and time, and the lineup and tagline lines beneath it."
 featured: true
 order: 5
 client: "Self-initiated concept"
-role: "Social campaign design"
+role: "Flyer design"
+tools: ["Adobe Photoshop"]
 ---
 
 ## The brief
-A self-initiated social concept for rejig.: a post that stops the scroll on a phone screen and still feels part of one brand system.
+A self-initiated concept, so I set the rules. The party is called Bad Habits, so the flyer had to be bold, a little reckless and readable in one glance. Red and acid green only, one giant title, and jokes in the small print.
 
 ## The process
-I used a runner cutting across a red diagonal so the image itself feels like movement. The headline Move Different is stacked and heavy, which keeps it readable at thumbnail size. The story circles at the top repeat the red and black palette, so the profile feels like one family of posts.
+I let the name do the work. BAD HABITS is stacked in giant red type that fills the width, in a wobbly, heavy face. The date and time sit beside it, and the lineup runs small underneath. Red on acid green hits hard, and a faint wavy pattern in the background keeps the green from going flat.
 
 ## The final
-The final mockup shows an Instagram post on a phone with a black and white runner, a red slash behind them and large white type, with matching story highlights above.
+The final is a red and acid green flyer. The title takes most of the page, with the lineup set small under it. A line at the bottom says your ex won't be here, probably, and a pixel style web address sits in the corner. The small type has the same attitude as the title.
 
 ## The result
-This is a self-initiated concept, so there are no client results to report. It shows how one layout idea can work as a post, a story cover and a campaign system.
+The flyer does what I set out to do. It is loud, it reads in two seconds, and the jokes add personality without crowding the title. The 4:5 portrait format suits a social feed.
