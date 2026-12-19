@@ -1,26 +1,30 @@
 ---
-title: "SABi! Identity"
+title: "Ink & Echo Birthday Flyers"
 number: "07"
 year: 2026
-category: "Branding"
-summary: "A logo concept for SABi! with a red slashed S mark and a heavy chrome wordmark on a dark ground."
+category: "Social"
+summary: "Sticker-style birthday flyers for Ink & Echo Book Club, built as one template with a new face each time."
 tile: "photo"
-cover: "./images/project-07-generated.jpg"
-coverAlt: "SABi! brand identity presentation with a dimensional red symbol and bold silver lettering."
+cover: "./images/project-07-cover.webp"
+coverAlt: "Pink birthday flyer for Jumai, a smiling woman with long curly hair in a cream dress, wearing a party hat, surrounded by stickers and glossy Happy Birthday lettering."
+gallery:
+  - src: "./images/project-07-diane.webp"
+    alt: "Matching pink birthday flyer for Diane, a smiling woman with braids in an orange tie-dye dress, with the same stickers and glossy Happy Birthday lettering."
 featured: true
 order: 7
-client: "Self-initiated concept"
-role: "Logo and identity design"
+client: "Ink & Echo Book Club"
+role: "Social flyer design"
+tools: ["Adobe Photoshop"]
 ---
 
 ## The brief
-A self-initiated identity concept: a mark and wordmark for SABi! that feels bold and skilled, and that can shrink to an app icon without losing its attitude.
+Ink & Echo Book Club needed birthday flyers for two of their people, Jumai and Diane. I treated it like a sticker book come to life. Loud, girly and warm, with the club's bookish side still showing.
 
 ## The process
-I started from the letter S and cut it with a sharp slash, so the mark feels fast and a little dangerous. The wordmark is wide and heavy, with the exclamation mark in red to keep the energy of the name. The tagline line sits underneath in small spaced capitals, so the logo stays loud and the support text stays quiet.
+I built one template and swapped the person. Each photo is cut out with a thin white sticker edge and set on a pale panel, so the face stays the hero. Around it I scattered stickers: a disco heart, leopard and zebra stars, a film camera and a kitten in a party hat. The animal prints also wrap the stacked books, which keeps the book club in the mix.
 
 ## The final
-The final presentation shows a red dimensional S mark above a silver three-dimensional SABi! wordmark on a dark textured background, with the line Create, Design, Inspire beneath.
+A pink, glossy poster with chunky bubble lettering for "Happy Birthday!" across the bottom and the name in a softer script underneath. A "birthday girl" tag points straight at the photo. Two small notes finish it off, "We love you, book girlie!" and "From all of us at Ink & Echo".
 
 ## The result
-This is a self-initiated concept, so there are no client results to report. It shows how a mark, a wordmark and one accent colour can work together as a small identity system.
+Same layout, two different people, and each flyer still feels personal. The loud pink lettering hits first, then the face, then the little details. It reads fun and affectionate, and the template swaps cleanly for the next birthday.
