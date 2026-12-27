@@ -7,7 +7,6 @@ import Button from "../components/Button.astro";
 import WorkGrid from "../components/WorkGrid.astro";
 import Statement from "../components/Statement.astro";
 import ServiceBlock from "../components/ServiceBlock.astro";
-import Placeholder from "../components/Placeholder.astro";
 import MetaLabel from "../components/MetaLabel.astro";
 import { getCollection } from "astro:content";
 import { buildTiles, sortProjects } from "../lib/tiles";
@@ -74,7 +73,7 @@ const structuredData = {
   .selected-work { background: var(--paper); color: var(--black); padding-top: clamp(40px, 7vw, 88px); }
   .selected-work__heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 0 var(--gutter) 24px; }
   .selected-work__intro { max-width: 56ch; margin: 0 var(--gutter) 28px; color: var(--black); }
-  .selected-work__heading h2 { font: 400 var(--fs-h2)/.86 var(--font-condensed); text-transform: uppercase; }
+  .selected-work__heading h2 { font: 400 var(--fs-h2)/.96 var(--font-condensed); text-transform: uppercase; }
   .selected-work__action { display: flex; justify-content: center; padding: 36px var(--gutter) 56px; }
   .services { background: var(--paper); color: var(--black); padding: clamp(56px, 9vw, 112px) var(--gutter); }
   .services__heading, .services__grid { max-width: var(--max); margin-inline: auto; }
@@ -82,14 +81,14 @@ const structuredData = {
   .services__heading h2 { font: 800 var(--fs-h2)/.92 var(--font-chunky); letter-spacing: -.04em; text-transform: none; }
   .services__grid { display: grid; grid-template-columns: 1fr; gap: 38px; }
   .about-teaser { display: grid; grid-template-columns: 1fr; background: var(--black); color: var(--paper); }
-  .about-teaser__image { min-width: 0; max-height: 680px; overflow: hidden; }
-  .about-teaser__image :global(.placeholder) { height: 100%; min-height: 360px; }
+  .about-teaser__image { position: relative; min-width: 0; min-height: 360px; aspect-ratio: 4 / 5; overflow: hidden; }
+  .about-teaser__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
   .about-teaser__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; padding: clamp(36px, 7vw, 88px) var(--gutter); }
-  .about-teaser__copy h2 { font: 400 var(--fs-h2)/.86 var(--font-condensed); }
+  .about-teaser__copy h2 { font: 400 var(--fs-h2)/.96 var(--font-condensed); }
   .about-teaser__copy p { color: var(--paper); max-width: 42ch; }
   @media (min-width: 640px) {
     .services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
     .about-teaser { grid-template-columns: 1fr 1fr; }
-    .about-teaser__image { min-height: 480px; }
+    .about-teaser__image { min-height: 560px; aspect-ratio: auto; }
   }
 </style>
