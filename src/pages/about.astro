@@ -40,11 +40,8 @@ const tools = [
       <div class="about-page__bio">
         <h2>Samuel Adedeji</h2>
         <p class="about-page__role">Graphic Designer &amp; Visual Storyteller</p>
-        <p>I&apos;m Samuel Adedeji, a graphic designer based in Lagos, Nigeria, known creatively as SABi!.</p>
-        <p>I have hands-on experience working across branding, logo design, social media graphics, promotional materials and product labels. Since 2022, I&apos;ve worked on freelance design projects, collaborating with clients to interpret briefs and develop visual solutions. I also worked with Rejig Wellness, contributing to its brand materials, promotional graphics, merchandise and product labels.</p>
-        <p>My approach to design is exploratory. I&apos;m interested in typography, colour, composition and the relationship between visual elements. I enjoy understanding the idea behind a brief, exploring different interpretations and developing designs that communicate with clarity and character.</p>
-        <p>My creative interests extend beyond graphic design into music, art, literature and visual culture. These influences shape how I observe, interpret and create.</p>
-        <p>I believe good design should do more than occupy space. It should communicate something, evoke a feeling or leave a lasting impression.</p>
+        <p>I&apos;m Samuel Adedeji, a graphic designer based in Lagos, Nigeria, known creatively as SABi!. Since 2022 I&apos;ve worked on branding, logos, social media graphics, promotional materials and product labels, for freelance clients and for Rejig Wellness.</p>
+        <p>My approach is exploratory. I enjoy understanding the idea behind a brief, trying different interpretations and developing designs that communicate with clarity and character. Music, art, literature and visual culture shape how I create.</p>
       </div>
     </div>
     <section class="about-page__process" aria-labelledby="process-title">
@@ -74,15 +71,6 @@ const tools = [
       </div>
       </div>
     </section>
-    <section class="about-page__education" aria-labelledby="education-title">
-      <MetaLabel label="ACADEMIC BACKGROUND" tone="gray" />
-      <h2 id="education-title">Education</h2>
-      <div class="about-page__education-entry">
-        <h3>BSc. Computer Science</h3>
-        <p>ESTAM University, Cotonou, Benin Republic</p>
-        <p>2024</p>
-      </div>
-    </section>
     <section class="about-page__experience" aria-labelledby="experience-title">
       <MetaLabel label="CAREER HISTORY" tone="gray" />
       <h2 id="experience-title">Experience</h2>
@@ -107,6 +95,15 @@ const tools = [
           <li>Maintained visual and colour consistency across brand materials.</li>
           <li>Worked with client feedback and delivered editable source files.</li>
         </ul>
+      </div>
+    </section>
+    <section class="about-page__education" aria-labelledby="education-title">
+      <MetaLabel label="ACADEMIC BACKGROUND" tone="gray" />
+      <h2 id="education-title">Education</h2>
+      <div class="about-page__education-entry">
+        <h3>BSc. Computer Science</h3>
+        <p>ESTAM University, Cotonou, Benin Republic</p>
+        <p>2024</p>
       </div>
     </section>
     <div class="about-page__contact-link"><Button href="/contact">Get in touch</Button></div>
@@ -148,7 +145,7 @@ const tools = [
   .about-page__contact-link { display: flex; justify-content: center; padding: 36px var(--gutter) 64px; }
   @media (min-width: 640px) {
     .about-page__intro { grid-template-columns: 1fr 1fr; }
-    .about-page__portrait { min-height: 520px; aspect-ratio: auto; }
+    .about-page__portrait { min-height: clamp(520px, 52vw, 720px); aspect-ratio: auto; }
     .about-page__process ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .about-page__tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   }

@@ -40,7 +40,7 @@ const structuredData = {
   <section class="selected-work" aria-labelledby="selected-work-title">
     <div class="selected-work__heading">
       <h2 id="selected-work-title">Selected Work</h2>
-      <MetaLabel label={`01 / ${String(featuredProjects.length).padStart(2, "0")}`} tone="black" />
+      <MetaLabel label={`${featuredProjects.length} projects`} tone="black" />
     </div>
     <p class="selected-work__intro">A collection of visual explorations, client projects and creative experiments. Each project is an opportunity to interpret an idea and give it a visual identity of its own.</p>
     <WorkGrid projects={featuredProjects} />
@@ -48,7 +48,7 @@ const structuredData = {
       <Button href="/work">See the Work</Button>
     </div>
   </section>
-  <Statement>Design is more than decoration. I believe good design should do more than look appealing. It should communicate something, create a feeling and give an idea a recognisable personality. I enjoy understanding the rules of visual communication, experimenting with them and finding interesting ways to challenge familiar approaches.</Statement>
+  <Statement title="Design is more than decoration.">I believe good design should do more than look appealing. It should communicate something, create a feeling and give an idea a recognisable personality. I enjoy understanding the rules of visual communication, experimenting with them and finding interesting ways to challenge familiar approaches.</Statement>
   <section class="services" aria-labelledby="services-title">
     <div class="services__heading">
       <MetaLabel label="What I Do" tone="black" />
@@ -88,6 +88,6 @@ const structuredData = {
   @media (min-width: 640px) {
     .services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
     .about-teaser { grid-template-columns: 1fr 1fr; }
-    .about-teaser__image { min-height: 560px; aspect-ratio: auto; }
+    .about-teaser__image { min-height: clamp(520px, 52vw, 720px); aspect-ratio: auto; }
   }
 </style>

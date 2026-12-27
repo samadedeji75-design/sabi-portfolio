@@ -11,9 +11,11 @@ const year = new Date().getFullYear();
     </nav>
   </div>
   <div class="site-footer__bottom">
+    {site.socials.some((item) => !item.url.includes("{{")) && (
     <div class="site-footer__socials" aria-label="Social links">
       {site.socials.filter((item) => !item.url.includes("{{")).map((item) => <a href={item.url} target="_blank" rel="noopener noreferrer"><MetaLabel label={item.label} tone="paper" /></a>)}
     </div>
+    )}
     <div class="site-footer__contact">
       <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href={`mailto:${site.email}`}>Email</a>

@@ -1,0 +1,226 @@
+diff --git a/src/components/Footer.astro b/src/components/Footer.astro
+index 78e1414..b5490b5 100644
+--- a/src/components/Footer.astro
++++ b/src/components/Footer.astro
+@@ -11,9 +11,11 @@ const year = new Date().getFullYear();
+     </nav>
+   </div>
+   <div class="site-footer__bottom">
++    {site.socials.some((item) => !item.url.includes("{{")) && (
+     <div class="site-footer__socials" aria-label="Social links">
+       {site.socials.filter((item) => !item.url.includes("{{")).map((item) => <a href={item.url} target="_blank" rel="noopener noreferrer"><MetaLabel label={item.label} tone="paper" /></a>)}
+     </div>
++    )}
+     <div class="site-footer__contact">
+       <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+       <a href={`mailto:${site.email}`}>Email</a>
+diff --git a/src/components/Header.astro b/src/components/Header.astro
+index dfa5d99..453494f 100644
+--- a/src/components/Header.astro
++++ b/src/components/Header.astro
+@@ -10,7 +10,7 @@ import Button from "./Button.astro";
+   </nav>
+ 
+   <div class="header-actions">
+-    <Button href={site.whatsapp} external class="header-hire">Hire Me</Button>
++    <Button href="/contact" class="header-hire">Hire Me</Button>
+     <button
+       class="menu-toggle"
+       id="menu-toggle"
+diff --git a/src/components/Hero.astro b/src/components/Hero.astro
+index beba56a..e85469d 100644
+--- a/src/components/Hero.astro
++++ b/src/components/Hero.astro
+@@ -8,23 +8,29 @@ const { words, identity, introduction } = Astro.props;
+     <h1 id="hero-title">{words.join(" ")}</h1>
+     <p class="hero__introduction">{introduction}</p>
+   </div>
++  <img class="hero__art" src="/images/sabi-hero.webp" width="1200" height="1500" alt="SABi! poster: a portrait in a patchwork cap, sliced by red bands, above the words The art of being skilled." fetchpriority="high" />
+ </section>
+ 
+ <style>
+   .hero {
+-    display: flex;
++    display: grid;
++    grid-template-columns: minmax(0, 1fr);
+     align-items: center;
++    gap: clamp(32px, 5vw, 64px);
+     width: 100%;
+-    min-height: clamp(420px, 62vw, 760px);
+     overflow: hidden;
+     background: var(--red-deep);
+     color: var(--paper);
+-    padding: clamp(64px, 10vw, 128px) var(--edge);
++    padding: clamp(32px, 6vw, 72px) var(--edge);
+   }
+ 
+-  .hero__copy {
+-    width: min(100%, var(--max));
+-    margin-inline: auto;
++  .hero__copy { min-width: 0; }
++
++  .hero__art { width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
++
++  @media (min-width: 900px) {
++    .hero { grid-template-columns: minmax(0, 1fr) auto; }
++    .hero__art { width: auto; height: clamp(440px, calc(100vh - 180px), 720px); max-width: 42vw; object-fit: contain; }
+   }
+ 
+   .hero__identity {
+@@ -39,7 +45,7 @@ const { words, identity, introduction } = Astro.props;
+   .hero h1 {
+     max-width: 10ch;
+     color: var(--paper);
+-    font: 800 clamp(3.25rem, 10vw, 8.5rem)/1 var(--font-chunky);
++    font: 800 clamp(3.25rem, 8vw, 7rem)/1 var(--font-chunky);
+     letter-spacing: -.035em;
+   }
+ 
+diff --git a/src/components/Statement.astro b/src/components/Statement.astro
+index 80f5544..903d180 100644
+--- a/src/components/Statement.astro
++++ b/src/components/Statement.astro
+@@ -1,11 +1,14 @@
+ ---
+ import Star4 from "./marks/Star4.astro";
+ import ScriptNote from "./ScriptNote.astro";
++interface Props { title: string; }
++const { title } = Astro.props;
+ ---
+ <section class="statement" aria-labelledby="statement-title">
+   <div class="statement__inner">
+     <Star4 size="clamp(28px, 5vw, 64px)" color="var(--paper)" />
+-    <h2 id="statement-title" class="distress"><slot /></h2>
++    <h2 id="statement-title" class="distress">{title}</h2>
++    <p class="statement__text"><slot /></p>
+     <ScriptNote text="No ordinary ideas." rotate={5} />
+   </div>
+ </section>
+@@ -16,4 +19,5 @@ import ScriptNote from "./ScriptNote.astro";
+   .statement :global(.script-note) { position: absolute; right: 2%; bottom: -30px; color: var(--paper); }
+   @media (min-width: 480px) { .statement h2 { filter: url(#distress); } }
+   @media (max-width: 480px) { .statement :global(.script-note) { position: static; margin: 24px 0 0 42%; } }
++  .statement__text { max-width: 56ch; margin-top: 28px; font: 400 1.125rem/1.6 var(--font-body); }
+ </style>
+diff --git a/src/layouts/Project.astro b/src/layouts/Project.astro
+index 339de42..d7c4d7a 100644
+--- a/src/layouts/Project.astro
++++ b/src/layouts/Project.astro
+@@ -3,7 +3,6 @@ import Base from "./Base.astro";
+ import { getImage, Image } from "astro:assets";
+ import Placeholder from "../components/Placeholder.astro";
+ import MetaLabel from "../components/MetaLabel.astro";
+-import Button from "../components/Button.astro";
+ import { site } from "../data/site";
+ import type { CollectionEntry } from "astro:content";
+ 
+@@ -77,7 +76,6 @@ const structuredData = {
+     <nav class="next-project" aria-label="Next project">
+       <MetaLabel label="Next project" tone="paper" />
+       <a class="next-project__title" href={`/work/${next.id}`}>{next.data.title}</a>
+-      <Button href={site.whatsapp} variant="black" external>Hire me</Button>
+     </nav>
+   </article>
+ </Base>
+@@ -104,9 +102,9 @@ const structuredData = {
+   .project-page__quote { max-width: var(--max); margin: 0 auto; padding: clamp(48px, 8vw, 88px) var(--gutter); border: 0; }
+   .project-page__quote p { font: 800 clamp(1.8rem, 5vw, 3.5rem)/.98 var(--font-chunky); letter-spacing: -.035em; }
+   .project-page__quote :global(.meta-label) { margin-top: 22px; }
+-  .next-project { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: clamp(48px, 8vw, 96px) var(--edge); background: var(--red); color: var(--black); }
+-  .next-project__title { max-width: 100%; color: var(--black); font: 800 var(--fs-h1)/1 var(--font-chunky); text-decoration: none; overflow-wrap: anywhere; }
+-  .next-project__title:focus-visible { outline-color: var(--black); }
++  .next-project { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: clamp(40px, 6vw, 64px) var(--edge); background: var(--black); color: var(--paper); }
++  .next-project__title { max-width: 100%; color: var(--paper); font: 800 var(--fs-h3)/1.1 var(--font-chunky); text-decoration: none; overflow-wrap: anywhere; }
++  .next-project__title:hover { text-decoration: underline; }
+   @media (min-width: 640px) { .project-page__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .project-page__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+   @media (min-width: 1024px) {
+     .project-page__cover {
+diff --git a/src/pages/about.astro b/src/pages/about.astro
+index f3d2bb0..eb3b9eb 100644
+--- a/src/pages/about.astro
++++ b/src/pages/about.astro
+@@ -40,11 +40,8 @@ const tools = [
+       <div class="about-page__bio">
+         <h2>Samuel Adedeji</h2>
+         <p class="about-page__role">Graphic Designer &amp; Visual Storyteller</p>
+-        <p>I&apos;m Samuel Adedeji, a graphic designer based in Lagos, Nigeria, known creatively as SABi!.</p>
+-        <p>I have hands-on experience working across branding, logo design, social media graphics, promotional materials and product labels. Since 2022, I&apos;ve worked on freelance design projects, collaborating with clients to interpret briefs and develop visual solutions. I also worked with Rejig Wellness, contributing to its brand materials, promotional graphics, merchandise and product labels.</p>
+-        <p>My approach to design is exploratory. I&apos;m interested in typography, colour, composition and the relationship between visual elements. I enjoy understanding the idea behind a brief, exploring different interpretations and developing designs that communicate with clarity and character.</p>
+-        <p>My creative interests extend beyond graphic design into music, art, literature and visual culture. These influences shape how I observe, interpret and create.</p>
+-        <p>I believe good design should do more than occupy space. It should communicate something, evoke a feeling or leave a lasting impression.</p>
++        <p>I&apos;m Samuel Adedeji, a graphic designer based in Lagos, Nigeria, known creatively as SABi!. Since 2022 I&apos;ve worked on branding, logos, social media graphics, promotional materials and product labels, for freelance clients and for Rejig Wellness.</p>
++        <p>My approach is exploratory. I enjoy understanding the idea behind a brief, trying different interpretations and developing designs that communicate with clarity and character. Music, art, literature and visual culture shape how I create.</p>
+       </div>
+     </div>
+     <section class="about-page__process" aria-labelledby="process-title">
+@@ -74,15 +71,6 @@ const tools = [
+       </div>
+       </div>
+     </section>
+-    <section class="about-page__education" aria-labelledby="education-title">
+-      <MetaLabel label="ACADEMIC BACKGROUND" tone="gray" />
+-      <h2 id="education-title">Education</h2>
+-      <div class="about-page__education-entry">
+-        <h3>BSc. Computer Science</h3>
+-        <p>ESTAM University, Cotonou, Benin Republic</p>
+-        <p>2024</p>
+-      </div>
+-    </section>
+     <section class="about-page__experience" aria-labelledby="experience-title">
+       <MetaLabel label="CAREER HISTORY" tone="gray" />
+       <h2 id="experience-title">Experience</h2>
+@@ -109,6 +97,15 @@ const tools = [
+         </ul>
+       </div>
+     </section>
++    <section class="about-page__education" aria-labelledby="education-title">
++      <MetaLabel label="ACADEMIC BACKGROUND" tone="gray" />
++      <h2 id="education-title">Education</h2>
++      <div class="about-page__education-entry">
++        <h3>BSc. Computer Science</h3>
++        <p>ESTAM University, Cotonou, Benin Republic</p>
++        <p>2024</p>
++      </div>
++    </section>
+     <div class="about-page__contact-link"><Button href="/contact">Get in touch</Button></div>
+   </article>
+ </Base>
+@@ -148,7 +145,7 @@ const tools = [
+   .about-page__contact-link { display: flex; justify-content: center; padding: 36px var(--gutter) 64px; }
+   @media (min-width: 640px) {
+     .about-page__intro { grid-template-columns: 1fr 1fr; }
+-    .about-page__portrait { min-height: 520px; aspect-ratio: auto; }
++    .about-page__portrait { min-height: clamp(520px, 52vw, 720px); aspect-ratio: auto; }
+     .about-page__process ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+     .about-page__tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+   }
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index e40fca8..97a011b 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -40,7 +40,7 @@ const structuredData = {
+   <section class="selected-work" aria-labelledby="selected-work-title">
+     <div class="selected-work__heading">
+       <h2 id="selected-work-title">Selected Work</h2>
+-      <MetaLabel label={`01 / ${String(featuredProjects.length).padStart(2, "0")}`} tone="black" />
++      <MetaLabel label={`${featuredProjects.length} projects`} tone="black" />
+     </div>
+     <p class="selected-work__intro">A collection of visual explorations, client projects and creative experiments. Each project is an opportunity to interpret an idea and give it a visual identity of its own.</p>
+     <WorkGrid projects={featuredProjects} />
+@@ -48,7 +48,7 @@ const structuredData = {
+       <Button href="/work">See the Work</Button>
+     </div>
+   </section>
+-  <Statement>Design is more than decoration. I believe good design should do more than look appealing. It should communicate something, create a feeling and give an idea a recognisable personality. I enjoy understanding the rules of visual communication, experimenting with them and finding interesting ways to challenge familiar approaches.</Statement>
++  <Statement title="Design is more than decoration.">I believe good design should do more than look appealing. It should communicate something, create a feeling and give an idea a recognisable personality. I enjoy understanding the rules of visual communication, experimenting with them and finding interesting ways to challenge familiar approaches.</Statement>
+   <section class="services" aria-labelledby="services-title">
+     <div class="services__heading">
+       <MetaLabel label="What I Do" tone="black" />
+@@ -88,6 +88,6 @@ const structuredData = {
+   @media (min-width: 640px) {
+     .services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
+     .about-teaser { grid-template-columns: 1fr 1fr; }
+-    .about-teaser__image { min-height: 560px; aspect-ratio: auto; }
++    .about-teaser__image { min-height: clamp(520px, 52vw, 720px); aspect-ratio: auto; }
+   }
+ </style>

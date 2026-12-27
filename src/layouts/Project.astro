@@ -3,7 +3,6 @@ import Base from "./Base.astro";
 import { getImage, Image } from "astro:assets";
 import Placeholder from "../components/Placeholder.astro";
 import MetaLabel from "../components/MetaLabel.astro";
-import Button from "../components/Button.astro";
 import { site } from "../data/site";
 import type { CollectionEntry } from "astro:content";
 
@@ -77,7 +76,6 @@ const structuredData = {
     <nav class="next-project" aria-label="Next project">
       <MetaLabel label="Next project" tone="paper" />
       <a class="next-project__title" href={`/work/${next.id}`}>{next.data.title}</a>
-      <Button href={site.whatsapp} variant="black" external>Hire me</Button>
     </nav>
   </article>
 </Base>
@@ -104,9 +102,9 @@ const structuredData = {
   .project-page__quote { max-width: var(--max); margin: 0 auto; padding: clamp(48px, 8vw, 88px) var(--gutter); border: 0; }
   .project-page__quote p { font: 800 clamp(1.8rem, 5vw, 3.5rem)/.98 var(--font-chunky); letter-spacing: -.035em; }
   .project-page__quote :global(.meta-label) { margin-top: 22px; }
-  .next-project { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: clamp(48px, 8vw, 96px) var(--edge); background: var(--red); color: var(--black); }
-  .next-project__title { max-width: 100%; color: var(--black); font: 800 var(--fs-h1)/1 var(--font-chunky); text-decoration: none; overflow-wrap: anywhere; }
-  .next-project__title:focus-visible { outline-color: var(--black); }
+  .next-project { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: clamp(40px, 6vw, 64px) var(--edge); background: var(--black); color: var(--paper); }
+  .next-project__title { max-width: 100%; color: var(--paper); font: 800 var(--fs-h3)/1.1 var(--font-chunky); text-decoration: none; overflow-wrap: anywhere; }
+  .next-project__title:hover { text-decoration: underline; }
   @media (min-width: 640px) { .project-page__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .project-page__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1024px) {
     .project-page__cover {

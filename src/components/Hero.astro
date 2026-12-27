@@ -8,23 +8,29 @@ const { words, identity, introduction } = Astro.props;
     <h1 id="hero-title">{words.join(" ")}</h1>
     <p class="hero__introduction">{introduction}</p>
   </div>
+  <img class="hero__art" src="/images/sabi-hero.webp" width="1200" height="1500" alt="SABi! poster: a portrait in a patchwork cap, sliced by red bands, above the words The art of being skilled." fetchpriority="high" />
 </section>
 
 <style>
   .hero {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
+    gap: clamp(32px, 5vw, 64px);
     width: 100%;
-    min-height: clamp(420px, 62vw, 760px);
     overflow: hidden;
     background: var(--red-deep);
     color: var(--paper);
-    padding: clamp(64px, 10vw, 128px) var(--edge);
+    padding: clamp(32px, 6vw, 72px) var(--edge);
   }
 
-  .hero__copy {
-    width: min(100%, var(--max));
-    margin-inline: auto;
+  .hero__copy { min-width: 0; }
+
+  .hero__art { width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr) auto; }
+    .hero__art { width: auto; height: clamp(440px, calc(100vh - 180px), 720px); max-width: 42vw; object-fit: contain; }
   }
 
   .hero__identity {
@@ -39,7 +45,7 @@ const { words, identity, introduction } = Astro.props;
   .hero h1 {
     max-width: 10ch;
     color: var(--paper);
-    font: 800 clamp(3.25rem, 10vw, 8.5rem)/1 var(--font-chunky);
+    font: 800 clamp(3.25rem, 8vw, 7rem)/1 var(--font-chunky);
     letter-spacing: -.035em;
   }
 

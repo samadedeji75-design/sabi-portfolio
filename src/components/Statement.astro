@@ -1,11 +1,14 @@
 ---
 import Star4 from "./marks/Star4.astro";
 import ScriptNote from "./ScriptNote.astro";
+interface Props { title: string; }
+const { title } = Astro.props;
 ---
 <section class="statement" aria-labelledby="statement-title">
   <div class="statement__inner">
     <Star4 size="clamp(28px, 5vw, 64px)" color="var(--paper)" />
-    <h2 id="statement-title" class="distress"><slot /></h2>
+    <h2 id="statement-title" class="distress">{title}</h2>
+    <p class="statement__text"><slot /></p>
     <ScriptNote text="No ordinary ideas." rotate={5} />
   </div>
 </section>
@@ -16,4 +19,5 @@ import ScriptNote from "./ScriptNote.astro";
   .statement :global(.script-note) { position: absolute; right: 2%; bottom: -30px; color: var(--paper); }
   @media (min-width: 480px) { .statement h2 { filter: url(#distress); } }
   @media (max-width: 480px) { .statement :global(.script-note) { position: static; margin: 24px 0 0 42%; } }
+  .statement__text { max-width: 56ch; margin-top: 28px; font: 400 1.125rem/1.6 var(--font-body); }
 </style>
