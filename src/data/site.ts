@@ -1,7 +1,7 @@
 export const site = {
   name: "SABi!",
   tagline: "The Art of Being Skilled.",
-  description: "Samuel Adedeji is a Lagos-based graphic designer and visual storyteller creating distinctive visual experiences through graphic design, branding and visual storytelling.",
+  description: "Samuel Adedeji, known as SABi!, is a Lagos-based graphic designer specialising in branding, logo design, packaging, promotional graphics and visual communication.",
   url: "https://example.pages.dev",
   email: "samadedeji75@gmail.com",
   whatsapp: "https://wa.me/2348161560444",

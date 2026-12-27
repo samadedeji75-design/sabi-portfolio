@@ -28,7 +28,15 @@ const structuredData = {
   },
 };
 ---
-<Base title={site.tagline} description={site.description} path="/" structuredData={structuredData}>
+<Base
+  title={site.tagline}
+  description={site.description}
+  path="/"
+  documentTitle="SABi! | Samuel Adedeji, Graphic Designer"
+  ogTitle="SABi! | The Art of Being Skilled."
+  ogDescription="Explore the work of Samuel Adedeji, a graphic designer creating distinctive visual identities, packaging and promotional designs."
+  structuredData={structuredData}
+>
   <Hero words={site.heroWords} identity={site.heroIdentity} introduction={site.heroIntroduction} />
   <Marquee words={site.marquee} />
   <section class="selected-work" aria-labelledby="selected-work-title">

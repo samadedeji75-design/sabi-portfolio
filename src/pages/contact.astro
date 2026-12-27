@@ -12,15 +12,19 @@ const hasWhatsApp = !site.whatsapp.includes("{{");
   <section class="contact-page" aria-labelledby="contact-title">
     <div class="contact-page__inner">
       <MetaLabel label="HAVE A PROJECT IN MIND?" tone="gray" />
-      <h1 id="contact-title">Contact<span>.</span></h1>
-      <p class="contact-page__intro">{"{{CONTACT_INTRO}}"}</p>
+      <h1 id="contact-title">Let&apos;s Talk<span>.</span></h1>
+      <p class="contact-page__intro">Have an idea, a project or an interesting creative challenge?</p>
+      <p class="contact-page__intro">I&apos;m open to conversations about graphic design projects, branding, packaging, promotional design and creative collaborations.</p>
+      <p class="contact-page__intro">Whether you have a clear brief or just an idea you&apos;re trying to figure out, I&apos;d love to hear from you.</p>
       <div class="contact-page__actions">
         {hasWhatsApp && <Button href={site.whatsapp} external>WhatsApp me</Button>}
         {hasEmail && <Button href={`mailto:${site.email}`} variant="paper">Email me</Button>}
       </div>
+      <p class="contact-page__signature"><strong>Samuel Adedeji</strong><br />Lagos, Nigeria</p>
+      <p class="contact-page__closing"><strong>Let&apos;s create something worth remembering.</strong></p>
       <div class="contact-page__details">
-        <div><MetaLabel label="LOCATION" tone="gray" /><p>{site.location}</p></div>
         {hasEmail && <div><MetaLabel label="EMAIL" tone="gray" /><a href={`mailto:${site.email}`}>{site.email}</a></div>}
+        {hasWhatsApp && <div><MetaLabel label="PHONE / WHATSAPP" tone="gray" /><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">+234 816 156 0444</a></div>}
         {socials.length > 0 && <div><MetaLabel label="ELSEWHERE" tone="gray" /><ul>{socials.map((social) => <li><a href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a></li>)}</ul></div>}
       </div>
     </div>
@@ -33,6 +37,8 @@ const hasWhatsApp = !site.whatsapp.includes("{{");
   .contact-page h1 span { color: var(--red); }
   .contact-page__intro { margin-top: 28px; max-width: 54ch; }
   .contact-page__actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 34px; }
+  .contact-page__signature { margin-top: 42px; }
+  .contact-page__closing { margin-top: 28px; }
   .contact-page__details { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: clamp(56px, 9vw, 104px); padding-top: 24px; border-top: 1px solid rgb(242 237 230 / 28%); }
   .contact-page__details p, .contact-page__details a { display: inline-flex; min-height: 48px; align-items: center; color: var(--paper); text-decoration: none; }
   .contact-page__details > div > .meta-label { margin-bottom: 8px; }

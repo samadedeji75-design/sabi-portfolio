@@ -13,6 +13,9 @@ interface Props {
   title: string;
   description: string;
   path: string;
+  documentTitle?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   image?: string;
   type?: "website" | "article";
   showContactBlock?: boolean;
@@ -24,6 +27,9 @@ const {
   title,
   description,
   path,
+  documentTitle,
+  ogTitle,
+  ogDescription,
   image,
   type = "website",
   showContactBlock = true,
@@ -41,14 +47,14 @@ const structuredDataJson = structuredData
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{site.name} | {title}</title>
+    <title>{documentTitle || `${site.name} | ${title}`}</title>
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical.toString()} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <meta property="og:title" content={`${site.name} | ${title}`} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={ogTitle || `${site.name} | ${title}`} />
+    <meta property="og:description" content={ogDescription || description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical.toString()} />
     <meta property="og:image" content={socialImage.toString()} />
@@ -56,8 +62,8 @@ const structuredDataJson = structuredData
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content={site.name} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${site.name} | ${title}`} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={ogTitle || `${site.name} | ${title}`} />
+    <meta name="twitter:description" content={ogDescription || description} />
     <meta name="twitter:image" content={socialImage.toString()} />
     {structuredDataJson && <script type="application/ld+json" set:html={structuredDataJson} />}
   </head>

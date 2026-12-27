@@ -82,6 +82,32 @@ const tools = [
         <p>2024</p>
       </div>
     </section>
+    <section class="about-page__experience" aria-labelledby="experience-title">
+      <MetaLabel label="CAREER HISTORY" tone="gray" />
+      <h2 id="experience-title">Experience</h2>
+      <div class="about-page__experience-entry">
+        <h3>Freelance Graphic Designer</h3>
+        <p class="about-page__experience-meta">Self-employed | 2022 to Present</p>
+        <p>Working on graphic design projects for clients across branding, promotional design and visual communication.</p>
+        <h4>Selected work includes:</h4>
+        <ul>
+          <li><strong>Tophill Realtors:</strong> Designed a brand logo featuring a T and H monogram constructed from architectural pillar and roof elements.</li>
+          <li><strong>Tophill Realtors:</strong> Created a coordinated series of social media graphics and property listing flyers, using a consistent layout, colour palette and offer badge system.</li>
+          <li><strong>Ink and Echo:</strong> Designed a newspaper-cover-style flyer for the book club&apos;s Wrap Up Series, using halftone effects, grain and paper textures.</li>
+          <li><strong>Ink and Echo:</strong> Designed a scrapbook-style birthday graphic combining a cutout portrait, sticker elements and glossy lettering within a cohesive pink palette.</li>
+        </ul>
+      </div>
+      <div class="about-page__experience-entry">
+        <h3>Graphic Designer</h3>
+        <p class="about-page__experience-meta">Rejig Wellness | 2025 to 2026</p>
+        <ul>
+          <li>Designed social media graphics, branding materials, flyers, logos and merchandise designs.</li>
+          <li>Redesigned product stickers and labels for the brand&apos;s drink line.</li>
+          <li>Maintained visual and colour consistency across brand materials.</li>
+          <li>Worked with client feedback and delivered editable source files.</li>
+        </ul>
+      </div>
+    </section>
     <div class="about-page__contact-link"><Button href="/contact">Get in touch</Button></div>
   </article>
 </Base>
@@ -110,6 +136,14 @@ const tools = [
   .about-page__tool { border-top: 2px solid var(--black); padding-top: 16px; }
   .about-page__education-entry { margin-top: 32px; border-top: 1px solid rgb(242 237 230 / 35%); padding-top: 18px; }
   .about-page__education-entry p + p { margin-top: 6px; }
+  .about-page__experience { max-width: var(--max); margin-inline: auto; padding: clamp(56px, 9vw, 104px) var(--gutter); }
+  .about-page__experience > h2 { margin-top: 18px; font: 800 var(--fs-h2)/.9 var(--font-chunky); }
+  .about-page__experience-entry { margin-top: 32px; border-top: 1px solid rgb(242 237 230 / 35%); padding-top: 18px; }
+  .about-page__experience-entry h3 { margin-bottom: 8px; font: 700 1.25rem/1.1 var(--font-body); }
+  .about-page__experience-meta { margin-bottom: 18px; color: var(--red); font: 700 13px/1.3 var(--font-body); }
+  .about-page__experience-entry h4 { margin-top: 18px; font: 700 1rem/1.3 var(--font-body); }
+  .about-page__experience-entry ul { display: grid; gap: 12px; margin-top: 12px; padding-left: 20px; }
+  .about-page__experience-entry li { padding-left: 4px; }
   .about-page__contact-link { display: flex; justify-content: center; padding: 36px var(--gutter) 64px; }
   @media (min-width: 640px) {
     .about-page__intro { grid-template-columns: 1fr 1fr; }
