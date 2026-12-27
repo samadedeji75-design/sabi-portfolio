@@ -1,7 +1,7 @@
 export const site = {
   name: "SABi!",
   tagline: "The Art of Being Skilled.",
-  description: "SABi! is a creative design practice working across graphic design, branding and creative strategy. With a thoughtful yet unconventional approach, he explores ideas from different perspectives to create distinctive designs that help ideas communicate with clarity and personality.",
+  description: "Samuel Adedeji is a Lagos-based graphic designer and visual storyteller creating distinctive visual experiences through graphic design, branding and visual storytelling.",
   url: "https://example.pages.dev",
   email: "samadedeji75@gmail.com",
   whatsapp: "https://wa.me/2348161560444",
@@ -11,11 +11,11 @@ export const site = {
     { label: "X", url: "{{X_URL}}" },
     { label: "Behance", url: "{{BEHANCE_URL}}" },
   ],
-  marquee: ["Branding", "Mascots", "Packaging", "Flyers", "Social media", "Album art"],
+  marquee: ["Branding", "Logo design", "Packaging", "Flyers", "Social media", "Visual communication"],
   services: [
-    { title: "Brand identity", text: "{{SERVICE_1_TEXT}}" },
-    { title: "Packaging and labels", text: "{{SERVICE_2_TEXT}}" },
-    { title: "Social and flyers", text: "{{SERVICE_3_TEXT}}" },
+    { title: "Branding & Identity", text: "I create visual identities that give brands a recognisable personality. From logo design to colour, typography and supporting brand elements, I focus on building cohesive visual systems." },
+    { title: "Packaging & Labels", text: "I design product packaging and labels that combine visual appeal with clear communication. I explore colour, typography, layout and presentation to give products a distinct visual presence." },
+    { title: "Promotional Design", text: "I create flyers, social media graphics and promotional materials for brands, businesses and creative projects. My focus is on making information visually engaging, clear and memorable." },
   ],
   gridMarkEvery: 5,
   nav: [
@@ -23,5 +23,7 @@ export const site = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
-  heroWords: ["Design", "that", "hits."],
+  heroWords: ["DESIGN", "THAT", "HITS."],
+  heroIdentity: "Samuel Adedeji | Graphic Designer & Visual Storyteller",
+  heroIntroduction: "I turn ideas into distinctive visual experiences through graphic design, branding and visual storytelling.",
 } as const;

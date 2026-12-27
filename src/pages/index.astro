@@ -29,22 +29,23 @@ const structuredData = {
 };
 ---
 <Base title={site.tagline} description={site.description} path="/" structuredData={structuredData}>
-  <Hero words={site.heroWords} />
+  <Hero words={site.heroWords} identity={site.heroIdentity} introduction={site.heroIntroduction} />
   <Marquee words={site.marquee} />
   <section class="selected-work" aria-labelledby="selected-work-title">
     <div class="selected-work__heading">
-      <h2 id="selected-work-title">Selected work</h2>
+      <h2 id="selected-work-title">Selected Work</h2>
       <MetaLabel label={`01 / ${String(featuredProjects.length).padStart(2, "0")}`} tone="black" />
     </div>
+    <p class="selected-work__intro">A collection of visual explorations, client projects and creative experiments. Each project is an opportunity to interpret an idea and give it a visual identity of its own.</p>
     <WorkGrid tiles={workTiles} />
     <div class="selected-work__action">
-      <Button href="/work">See the work</Button>
+      <Button href="/work">See the Work</Button>
     </div>
   </section>
-  <Statement>We don&apos;t follow visual rules just because they exist. We understand them, challenge them and create something worth remembering.</Statement>
+  <Statement>Design is more than decoration. I believe good design should do more than look appealing. It should communicate something, create a feeling and give an idea a recognisable personality. I enjoy understanding the rules of visual communication, experimenting with them and finding interesting ways to challenge familiar approaches.</Statement>
   <section class="services" aria-labelledby="services-title">
     <div class="services__heading">
-      <MetaLabel label="What I do" tone="black" />
+      <MetaLabel label="What I Do" tone="black" />
       <h2 id="services-title">Good ideas.<br />Made real.</h2>
     </div>
     <div class="services__grid">
@@ -54,9 +55,9 @@ const structuredData = {
   <section class="about-teaser" aria-labelledby="about-teaser-title">
     <div class="about-teaser__image"><Placeholder ratio="4:5" label="PORTRAIT 4:5" /></div>
     <div class="about-teaser__copy">
-      <MetaLabel label="A little about me" tone="gray" />
+      <MetaLabel label="A Little About Me" tone="gray" />
       <h2 id="about-teaser-title">Ideas with<br />a point of view.</h2>
-      <p>{"{{ABOUT_TEASER}}"}</p>
+      <p>I&apos;m Samuel Adedeji, a graphic designer based in Lagos, Nigeria, known creatively as SABi!. I&apos;m interested in the relationship between ideas and visual expression. My work draws from design, music, art and visual culture, with an approach that balances experimentation and clarity.</p>
       <Button href="/about">More about me</Button>
     </div>
   </section>
@@ -64,6 +65,7 @@ const structuredData = {
 <style>
   .selected-work { background: var(--paper); color: var(--black); padding-top: clamp(40px, 7vw, 88px); }
   .selected-work__heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 0 var(--gutter) 24px; }
+  .selected-work__intro { max-width: 56ch; margin: 0 var(--gutter) 28px; color: var(--black); }
   .selected-work__heading h2 { font: 400 var(--fs-h2)/.86 var(--font-condensed); text-transform: uppercase; }
   .selected-work__action { display: flex; justify-content: center; padding: 36px var(--gutter) 56px; }
   .services { background: var(--paper); color: var(--black); padding: clamp(56px, 9vw, 112px) var(--gutter); }
