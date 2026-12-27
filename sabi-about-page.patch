@@ -1,0 +1,130 @@
+--- a/src/pages/about.astro
++++ b/src/pages/about.astro
+@@ -3,9 +3,32 @@
+ import Placeholder from "../components/Placeholder.astro";
+ import MetaLabel from "../components/MetaLabel.astro";
+ import Button from "../components/Button.astro";
+-const description = "Get to know the person and process behind SABi! design work.";
+-const steps = ["{{STEP_1}}", "{{STEP_2}}", "{{STEP_3}}"];
+-const tools = ["Photoshop", "Illustrator", "Figma"];
++
++const description = "Samuel Adedeji is a Lagos-based graphic designer and visual storyteller known creatively as SABi!.";
++const steps = [
++  {
++    title: "Understand the Idea",
++    text: "Every project begins with understanding the brief. I consider its purpose, audience, context and the message it needs to communicate.",
++  },
++  {
++    title: "Explore Possibilities",
++    text: "I explore visual directions through typography, colour, imagery and composition. I experiment with different approaches to find an expression that fits the idea.",
++  },
++  {
++    title: "Refine the Expression",
++    text: "I refine the selected direction, paying attention to details, hierarchy and consistency. The goal is to deliver a considered design that communicates effectively.",
++  },
++];
++const tools = [
++  {
++    name: "Adobe Photoshop",
++    text: "My primary design tool. I use it for layouts, flyers, social media graphics, branding, compositing, texture work and mockups.",
++  },
++  {
++    name: "Adobe Illustrator",
++    text: "I use Illustrator for logo design and vector graphics.",
++  },
++];
+ ---
+ <Base title="About" description={description} path="/about">
+   <article class="about-page">
+@@ -16,22 +39,48 @@
+     <div class="about-page__intro">
+       <div class="about-page__portrait"><Placeholder ratio="4:5" label="PORTRAIT 4:5" /></div>
+       <div class="about-page__bio">
+-        <h2>A little about me.</h2>
+-        <p>{"{{BIO}}"}</p>
++        <h2>Samuel Adedeji</h2>
++        <p class="about-page__role">Graphic Designer &amp; Visual Storyteller</p>
++        <p>I&apos;m Samuel Adedeji, a graphic designer based in Lagos, Nigeria, known creatively as SABi!.</p>
++        <p>I have hands-on experience working across branding, logo design, social media graphics, promotional materials and product labels. Since 2022, I&apos;ve worked on freelance design projects, collaborating with clients to interpret briefs and develop visual solutions. I also worked with Rejig Wellness, contributing to its brand materials, promotional graphics, merchandise and product labels.</p>
++        <p>My approach to design is exploratory. I&apos;m interested in typography, colour, composition and the relationship between visual elements. I enjoy understanding the idea behind a brief, exploring different interpretations and developing designs that communicate with clarity and character.</p>
++        <p>My creative interests extend beyond graphic design into music, art, literature and visual culture. These influences shape how I observe, interpret and create.</p>
++        <p>I believe good design should do more than occupy space. It should communicate something, evoke a feeling or leave a lasting impression.</p>
+       </div>
+     </div>
+     <section class="about-page__process" aria-labelledby="process-title">
+       <MetaLabel label="THE APPROACH" tone="paper" />
+-      <h2 id="process-title">How I work.</h2>
++      <h2 id="process-title">How I Work</h2>
+       <ol>
+-        {steps.map((step, index) => <li><span class="about-page__step-number">0{index + 1}</span><p>{step}</p></li>)}
++        {steps.map((step, index) => (
++          <li>
++            <span class="about-page__step-number">0{index + 1}</span>
++            <h3>{step.title}</h3>
++            <p>{step.text}</p>
++          </li>
++        ))}
+       </ol>
+     </section>
+     <section class="about-page__tools" aria-labelledby="tools-title">
+       <MetaLabel label="THE TOOLKIT" tone="black" />
+-      <h2 id="tools-title">Tools of the trade.</h2>
+-      <ul>{tools.map((tool) => <li>{tool}</li>)}</ul>
+-      <p class="about-page__tools-note">{"{{TOOLS}}"}</p>
++      <h2 id="tools-title">Tools &amp; Software</h2>
++      <div class="about-page__tool-list">
++        {tools.map((tool) => (
++          <div class="about-page__tool">
++            <h3>{tool.name}</h3>
++            <p>{tool.text}</p>
++          </div>
++        ))}
++      </div>
++    </section>
++    <section class="about-page__education" aria-labelledby="education-title">
++      <MetaLabel label="ACADEMIC BACKGROUND" tone="gray" />
++      <h2 id="education-title">Education</h2>
++      <div class="about-page__education-entry">
++        <h3>BSc. Computer Science</h3>
++        <p>ESTAM University, Cotonou, Benin Republic</p>
++        <p>2024</p>
++      </div>
+     </section>
+     <div class="about-page__contact-link"><Button href="/contact">Get in touch</Button></div>
+   </article>
+@@ -45,23 +94,27 @@
+   .about-page__portrait { min-width: 0; overflow: hidden; }
+   .about-page__portrait :global(.placeholder) { min-height: 360px; height: 100%; }
+   .about-page__bio { display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 7vw, 88px) var(--gutter); }
+-  .about-page__bio h2, .about-page__process h2, .about-page__tools h2 { font: 800 var(--fs-h2)/.9 var(--font-chunky); text-transform: none; }
+-  .about-page__bio p { margin-top: 24px; max-width: 52ch; }
+-  .about-page__process, .about-page__tools { max-width: var(--max); margin-inline: auto; padding: clamp(56px, 9vw, 104px) var(--gutter); }
+-  .about-page__process h2, .about-page__tools h2 { margin-top: 18px; }
++  .about-page__bio h2, .about-page__process h2, .about-page__tools h2, .about-page__education h2 { font: 800 var(--fs-h2)/.9 var(--font-chunky); text-transform: none; }
++  .about-page__bio .about-page__role { margin-top: 10px; font: 700 13px/1.3 var(--font-body); letter-spacing: .04em; text-transform: uppercase; }
++  .about-page__bio p { margin-top: 20px; max-width: 52ch; }
++  .about-page__process, .about-page__tools, .about-page__education { max-width: var(--max); margin-inline: auto; padding: clamp(56px, 9vw, 104px) var(--gutter); }
++  .about-page__process h2, .about-page__tools h2, .about-page__education h2 { margin-top: 18px; }
+   .about-page__process ol { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 40px; padding: 0; list-style: none; }
+   .about-page__process li { border-top: 1px solid rgb(242 237 230 / 35%); padding-top: 16px; }
+   .about-page__step-number { display: block; margin-bottom: 12px; color: var(--red); font: 400 2rem/1 var(--font-condensed); }
+-  .about-page__process li p { overflow-wrap: anywhere; }
++  .about-page__process li h3, .about-page__tool h3, .about-page__education-entry h3 { margin-bottom: 12px; font: 700 1.15rem/1.1 var(--font-body); }
++  .about-page__process li p, .about-page__tool p, .about-page__education-entry p { overflow-wrap: anywhere; }
+   .about-page__tools { background: var(--paper); color: var(--black); max-width: none; }
+   .about-page__tools > * { max-width: var(--max); margin-inline: auto; }
+-  .about-page__tools ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding: 0; list-style: none; }
+-  .about-page__tools li { min-height: 48px; display: inline-flex; align-items: center; padding: 0 18px; border: 2px solid var(--black); font: 700 14px/1 var(--font-body); }
+-  .about-page__tools-note { margin-top: 14px; font: 500 12px/1.3 var(--font-body); }
++  .about-page__tool-list { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
++  .about-page__tool { border-top: 2px solid var(--black); padding-top: 16px; }
++  .about-page__education-entry { margin-top: 32px; border-top: 1px solid rgb(242 237 230 / 35%); padding-top: 18px; }
++  .about-page__education-entry p + p { margin-top: 6px; }
+   .about-page__contact-link { display: flex; justify-content: center; padding: 36px var(--gutter) 64px; }
+   @media (min-width: 640px) {
+     .about-page__intro { grid-template-columns: 1fr 1fr; }
+     .about-page__portrait { min-height: 520px; }
+     .about-page__process ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
++    .about-page__tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+   }
+ </style>
