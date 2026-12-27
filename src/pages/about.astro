@@ -115,7 +115,7 @@ const tools = [
 <style>
   .about-page { background: var(--black); color: var(--paper); }
   .about-page__heading { max-width: var(--max); margin-inline: auto; padding: clamp(48px, 9vw, 112px) var(--gutter) 36px; }
-  .about-page__heading h1 { margin-top: 18px; font: 400 var(--fs-hero)/.96 var(--font-condensed); }
+  .about-page__heading h1 { margin-top: 18px; font: 800 var(--fs-hero)/1 var(--font-chunky); }
   .about-page__heading h1 span { color: var(--red); }
   .about-page__intro { display: grid; grid-template-columns: 1fr; background: var(--paper); color: var(--black); }
   .about-page__portrait { position: relative; min-width: 0; min-height: 360px; aspect-ratio: 4 / 5; overflow: hidden; }
@@ -128,10 +128,10 @@ const tools = [
   .about-page__process h2, .about-page__tools h2, .about-page__education h2 { margin-top: 18px; }
   .about-page__process ol { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 40px; padding: 0; list-style: none; }
   .about-page__process li { border-top: 1px solid rgb(242 237 230 / 35%); padding-top: 16px; }
-  .about-page__step-number { display: block; margin-bottom: 12px; color: var(--red); font: 400 2rem/1 var(--font-condensed); }
+  .about-page__step-number { display: block; margin-bottom: 12px; color: var(--red); font: 400 2rem/1 var(--font-chunky); }
   .about-page__process li h3, .about-page__tool h3, .about-page__education-entry h3 { margin-bottom: 12px; font: 700 1.15rem/1.1 var(--font-body); }
   .about-page__process li p, .about-page__tool p, .about-page__education-entry p { overflow-wrap: anywhere; }
-  .about-page__tools { background: var(--paper); color: var(--black); max-width: none; }
+  .about-page__tools { background: var(--paper); color: var(--black); max-width: none; padding-inline: var(--edge); }
   .about-page__tools-inner { max-width: calc(var(--max) - 2 * var(--gutter)); margin-inline: auto; }
   .about-page__tool-list { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
   .about-page__tool { border-top: 2px solid var(--black); padding-top: 16px; }

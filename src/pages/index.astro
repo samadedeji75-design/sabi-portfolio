@@ -9,11 +9,10 @@ import Statement from "../components/Statement.astro";
 import ServiceBlock from "../components/ServiceBlock.astro";
 import MetaLabel from "../components/MetaLabel.astro";
 import { getCollection } from "astro:content";
-import { buildTiles, sortProjects } from "../lib/tiles";
+import { sortProjects } from "../lib/tiles";
 
 const projects = sortProjects(await getCollection("projects"));
 const featuredProjects = projects.filter((project) => project.data.featured);
-const workTiles = buildTiles(featuredProjects, site.gridMarkEvery);
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -44,7 +43,7 @@ const structuredData = {
       <MetaLabel label={`01 / ${String(featuredProjects.length).padStart(2, "0")}`} tone="black" />
     </div>
     <p class="selected-work__intro">A collection of visual explorations, client projects and creative experiments. Each project is an opportunity to interpret an idea and give it a visual identity of its own.</p>
-    <WorkGrid tiles={workTiles} />
+    <WorkGrid projects={featuredProjects} />
     <div class="selected-work__action">
       <Button href="/work">See the Work</Button>
     </div>
@@ -71,11 +70,11 @@ const structuredData = {
 </Base>
 <style>
   .selected-work { background: var(--paper); color: var(--black); padding-top: clamp(40px, 7vw, 88px); }
-  .selected-work__heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 0 var(--gutter) 24px; }
-  .selected-work__intro { max-width: 56ch; margin: 0 var(--gutter) 28px; color: var(--black); }
-  .selected-work__heading h2 { font: 400 var(--fs-h2)/.96 var(--font-condensed); text-transform: uppercase; }
+  .selected-work__heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 0 var(--edge) 24px; }
+  .selected-work__intro { max-width: 56ch; margin: 0 var(--edge) 28px; color: var(--black); }
+  .selected-work__heading h2 { font: 800 var(--fs-h2)/1 var(--font-chunky); }
   .selected-work__action { display: flex; justify-content: center; padding: 36px var(--gutter) 56px; }
-  .services { background: var(--paper); color: var(--black); padding: clamp(56px, 9vw, 112px) var(--gutter); }
+  .services { background: var(--paper); color: var(--black); padding: clamp(56px, 9vw, 112px) var(--edge); }
   .services__heading, .services__grid { max-width: var(--max); margin-inline: auto; }
   .services__heading { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: clamp(32px, 6vw, 64px); }
   .services__heading h2 { font: 800 var(--fs-h2)/.92 var(--font-chunky); letter-spacing: -.04em; text-transform: none; }
@@ -84,7 +83,7 @@ const structuredData = {
   .about-teaser__image { position: relative; min-width: 0; min-height: 360px; aspect-ratio: 4 / 5; overflow: hidden; }
   .about-teaser__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
   .about-teaser__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; padding: clamp(36px, 7vw, 88px) var(--gutter); }
-  .about-teaser__copy h2 { font: 400 var(--fs-h2)/.96 var(--font-condensed); }
+  .about-teaser__copy h2 { font: 800 var(--fs-h2)/1 var(--font-chunky); }
   .about-teaser__copy p { color: var(--paper); max-width: 42ch; }
   @media (min-width: 640px) {
     .services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }

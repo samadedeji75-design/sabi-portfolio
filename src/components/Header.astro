@@ -113,14 +113,14 @@ import Button from "./Button.astro";
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding-inline: var(--gutter);
+    padding-inline: var(--edge);
     background: var(--black);
   }
 
   .wordmark {
     flex: 0 0 auto;
     color: var(--paper);
-    font: 400 28px/.9 var(--font-condensed);
+    font: 400 28px/.9 var(--font-wordmark);
     letter-spacing: -.025em;
     text-decoration: none;
   }
@@ -234,9 +234,8 @@ import Button from "./Button.astro";
     min-height: 56px;
     align-items: center;
     color: var(--paper);
-    font: 400 clamp(2.25rem, 10vw, 4.5rem)/.95 var(--font-condensed);
+    font: 800 clamp(2.25rem, 10vw, 4.5rem)/1 var(--font-chunky);
     text-decoration: none;
-    text-transform: uppercase;
     transition: color var(--dur-fast);
   }
 

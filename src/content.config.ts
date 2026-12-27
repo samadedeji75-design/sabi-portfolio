@@ -12,6 +12,7 @@ const projects = defineCollection({
     tile: z.enum(["photo", "type", "red", "mark"]).default("photo"),
     cover: image().optional(),
     coverAlt: z.string().default(""),
+    thumbnail: image().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(99),
     client: z.string().optional(),

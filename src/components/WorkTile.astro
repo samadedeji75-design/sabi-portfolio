@@ -1,86 +1,31 @@
 ---
 import { Image } from "astro:assets";
 import Placeholder from "./Placeholder.astro";
-import MetaLabel from "./MetaLabel.astro";
-import Star4 from "./marks/Star4.astro";
-import Star8 from "./marks/Star8.astro";
-import Bolt from "./marks/Bolt.astro";
-import Runner from "./marks/Runner.astro";
-import Scribble from "./marks/Scribble.astro";
-import type { Tile } from "../lib/tiles";
+import type { ProjectEntry } from "../lib/tiles";
 
-interface Props { tile: Tile; }
-const { tile } = Astro.props;
+interface Props { project: ProjectEntry; }
+const { project } = Astro.props;
+const { title, category, thumbnail, cover, coverAlt } = project.data;
+const image = thumbnail ?? cover;
 ---
-{tile.kind === "project" ? (
-  <a class={`work-tile work-tile--${tile.project.data.tile}`} href={`/work/${tile.project.id}`} aria-label={tile.project.data.title}>
-    {tile.project.data.tile === "photo" && (
-      <div class="work-tile__photo">
-        {tile.project.data.cover ? (
-          <Image src={tile.project.data.cover} alt={tile.project.data.coverAlt || tile.project.data.title} widths={[320, 480, 640]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33.33vw, 50vw" />
-        ) : <Placeholder ratio="1:1" />}
-        <span class="work-tile__title">{tile.project.data.title}</span>
-      </div>
-    )}
-    {tile.project.data.tile === "type" && (
-      <div class:list={["work-tile__type", tile.project.data.order % 2 === 0 ? "is-paper" : "is-black"]}>
-        <span>{tile.project.data.title.split(" ")[0]}</span>
-      </div>
-    )}
-    {tile.project.data.tile === "red" && (
-      <div class="work-tile__red halftone"><span>{tile.project.data.number}</span></div>
-    )}
-    {tile.project.data.tile === "mark" && (
-      <div class="work-tile__project-mark">
-        <Star8 size="48%" />
-        <MetaLabel label={tile.project.data.title} tone="paper" />
-      </div>
-    )}
-  </a>
-) : tile.kind === "mark" ? (
-  <div class="work-tile work-tile--mark" aria-hidden="true">
-    {tile.mark === "Star4" && <Star4 size="54%" />}
-    {tile.mark === "Star8" && <Star8 size="54%" />}
-    {tile.mark === "Bolt" && <Bolt size="54%" />}
-    {tile.mark === "Runner" && <Runner size="54%" />}
-    {tile.mark === "Scribble" && <Scribble size="54%" />}
+<a class="work-tile" href={`/work/${project.id}`}>
+  <div class:list={["work-tile__frame", { "is-thumbnail": thumbnail }]}>
+    {image ? (
+      <Image src={image} alt={coverAlt || ""} widths={[320, 480, 640]} sizes="(min-width: 1024px) 25vw, 50vw" />
+    ) : <Placeholder ratio="4:5" />}
   </div>
-) : (
-  <div class:list={["work-tile", "work-tile--filler", ...tile.showAt.map((c) => `f-c${c}`), `work-tile--${tile.tone}`]} aria-hidden="true"></div>
-)}
+  <span class="work-tile__title">{title}</span>
+  <span class="work-tile__category">{category}</span>
+</a>
 <style>
-  .work-tile { position: relative; display: block; width: 100%; aspect-ratio: 1; min-width: 0; overflow: hidden; color: var(--paper); text-decoration: none; background: var(--black); }
-  .work-tile:focus-visible { z-index: 2; outline: 3px solid var(--paper); outline-offset: -3px; }
-  .work-tile__photo { position: absolute; inset: 0; background: var(--gray); }
-  .work-tile__photo :global(img), .work-tile__photo :global(.placeholder) { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05); }
-  .work-tile__photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red); mix-blend-mode: multiply; opacity: 0; transition: opacity var(--dur-med); }
-  .work-tile:hover .work-tile__photo::after, .work-tile:focus-visible .work-tile__photo::after { opacity: .72; }
-  .work-tile__title { position: absolute; z-index: 2; left: 0; bottom: 0; padding: 10px 12px; max-width: 90%; background: var(--black); color: var(--paper); font: 400 clamp(1rem, 2.2vw, 1.8rem)/1 var(--font-condensed); text-transform: uppercase; }
-  .work-tile__type { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .work-tile__type span { font: 400 clamp(3rem, 9vw, 9rem)/.8 var(--font-condensed); text-transform: uppercase; overflow-wrap: anywhere; }
-  .work-tile__type.is-black { background: var(--black); color: var(--paper); }
-  .work-tile__type.is-paper { background: var(--paper); color: var(--black); }
-  .work-tile__red { position: absolute; inset: 0; display: grid; place-items: center; background-color: var(--red); color: var(--black); }
-  .work-tile__red span { font: 400 clamp(5rem, 14vw, 12rem)/.8 var(--font-condensed); }
-  .work-tile__project-mark, .work-tile--mark { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: var(--black); color: var(--red); }
-  .work-tile__project-mark { position: absolute; inset: 0; }
-  .work-tile--mark { color: var(--paper); }
-  .work-tile--filler { display: none; }
-  .work-tile--red { background: var(--red); }
-  .work-tile--black { background: var(--black); }
-  @media (min-width: 1024px) {
-    .work-tile__photo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: var(--paper);
-    }
-    .work-tile__photo :global(img) {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) { .work-tile__photo::after { transition: none; } }
+  .work-tile { display: flex; flex-direction: column; min-width: 0; color: var(--black); text-decoration: none; }
+  .work-tile__frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #141414; }
+  /* Covers are shown whole. A 4:5 thumbnail fills the frame. */
+  .work-tile__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .work-tile__frame.is-thumbnail img { object-fit: cover; }
+  .work-tile__title { margin-top: 12px; font: 700 1rem/1.3 var(--font-chunky); overflow-wrap: anywhere; }
+  .work-tile__category { margin-top: 2px; color: #555; font: 400 0.875rem/1.4 var(--font-body); }
+  .work-tile:hover .work-tile__frame, .work-tile:focus-visible .work-tile__frame { outline: 3px solid var(--red); outline-offset: 2px; }
+  .work-tile:hover .work-tile__title { text-decoration: underline; }
+  .work-tile:focus-visible { outline-color: var(--black); }
 </style>

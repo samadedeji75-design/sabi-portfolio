@@ -9,10 +9,16 @@
   }
 }
 
-.grain {
-  position: fixed;
+:is(.hero, .statement, .contact-block) {
+  position: relative;
+  isolation: isolate;
+}
+
+:is(.hero, .statement, .contact-block)::before {
+  content: "";
+  position: absolute;
   inset: 0;
-  z-index: 40;
+  z-index: -1;
   background: url("/grain.webp") repeat;
   opacity: .15;
   pointer-events: none;

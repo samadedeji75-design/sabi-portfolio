@@ -15,6 +15,14 @@
 }
 
 @font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Reenie Beanie";
   src: url("/fonts/reenie-beanie-latin-400-normal.woff2") format("woff2");
   font-style: normal;
@@ -54,10 +62,10 @@ body {
 
 h1,
 h2 {
-  font-family: var(--font-condensed);
-  text-transform: uppercase;
-  line-height: .96;
-  letter-spacing: -0.01em;
+  font-family: var(--font-chunky);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
 
 .container {

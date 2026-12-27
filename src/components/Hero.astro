@@ -19,7 +19,7 @@ const { words, identity, introduction } = Astro.props;
     overflow: hidden;
     background: var(--red-deep);
     color: var(--paper);
-    padding: clamp(64px, 10vw, 128px) var(--gutter);
+    padding: clamp(64px, 10vw, 128px) var(--edge);
   }
 
   .hero__copy {
@@ -39,9 +39,8 @@ const { words, identity, introduction } = Astro.props;
   .hero h1 {
     max-width: 10ch;
     color: var(--paper);
-    font: 400 clamp(4rem, 15vw, 12rem)/.96 var(--font-condensed);
+    font: 800 clamp(3.25rem, 10vw, 8.5rem)/1 var(--font-chunky);
     letter-spacing: -.035em;
-    text-transform: uppercase;
   }
 
   .hero__introduction {
