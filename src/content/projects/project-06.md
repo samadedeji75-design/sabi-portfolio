@@ -1,32 +1,30 @@
 ---
-title: "After Hours.exe Flyer"
+title: "Christmas and Boxing Day"
 number: "06"
 year: 2026
-category: "Flyers"
-summary: "A concept flyer for a late night party: halftone type, a glitched photo, and purple and acid green on black."
+category: "Social"
+summary: "Two red holiday posters, Merry Christmas and Happy Boxing Day, tied together by grain, blur and a simple serif."
 tile: "photo"
 cover: "./images/project-06-cover.webp"
-coverAlt: "After Hours.exe party flyer with AFTER in purple halftone type and HOURS in bright green, above a blurry glitched photo of a person, on a black background."
+coverAlt: "Merry Christmas poster showing Santa asleep in a chair with an open book over his face, beside a lit Christmas tree, in a blurred, grainy red tone."
 gallery:
-  - src: "./images/project-06-flyer.webp"
-    alt: "The full After Hours.exe flyer: halftone title, a blurred photo across the middle, a lineup of four names, and the date, time, ticket price and location at the bottom."
-  - src: "./images/project-06-photo.webp"
-    alt: "Close up of the After Hours.exe flyer showing the blurred green and amber photo with a dot texture over it and the lineup in pixel type underneath."
+  - src: "./images/project-06-boxing-day.webp"
+    alt: "Happy Boxing Day poster showing a woman in a red fur coat sitting inside a giant red gift box with a big satin bow, under a deep blue sky, with glowing red italic lettering."
 featured: true
 order: 6
 client: "Self-initiated concept"
-role: "Flyer design"
+role: "Poster design"
 tools: ["Adobe Photoshop"]
 ---
 
 ## The brief
-A self-initiated concept, so I set the rules. A late night party called After Hours.exe needed to feel like a screen glitching in the dark: moody, a bit secret and still easy to read. Halftone texture, glowing type, and one human face in the middle.
+A self-initiated concept: two holiday greetings that look like they belong together. One for Christmas, one for Boxing Day. Same red palette and the same small SABi! mark, but a very different mood in each.
 
 ## The process
-I set AFTER and HOURS in chunky halftone dots, in purple and bright green, with .exe in a pixel mono font. A blurry, glitched photo runs across the middle, tinted green and amber, with a dot texture over it. The lineup uses the same pixel type, and the logo sits top left in a purple oval.
+The type stays simple. Merry Christmas is set in a plain red serif, and Happy Boxing Day in a soft italic serif with a red glow. Both images get heavy grain and a red tint. The Christmas one also gets a motion blur that smears the tree and the chair into a warm haze.
 
 ## The final
-The final flyer is built on black. Purple and bright green carry the type, and the date, time, ticket price and secret location sit in two corners at the bottom. A small web address closes it out. The dot texture runs through the whole design, so the photo and the type feel like one piece.
+The Christmas poster shows Santa asleep in a chair with an open book over his face, his hat on the floor beside him. The Boxing Day poster puts a woman in a red fur coat inside a giant gift box, with a huge satin bow above her. A tiny SABi! sits top right on both.
 
 ## The result
-The result delivers on that. The dark base makes the green and purple glow, the blurred photo adds a human face to all the pixels, and the details stay readable in the corners. It is moody where Bad Habits is loud, and both carry the THE BDS GNG name.
+One is funny and cosy, the other cool and a little dramatic, and the shared red and grain still tie them together. The glow lifts the Boxing Day type off the dark image, and the blur gives the Christmas poster a soft, filmy feel.
