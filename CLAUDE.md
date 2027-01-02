@@ -94,3 +94,7 @@ SABi! is a graphic design portfolio. Static Astro site, hand-written CSS, near-z
 
 **Accessibility pass**
 > Check the page against `TECH-SPEC.md` section 9 and `UI-SPEC.md` section 2. List failures and fix them.
+
+## Owner override (Jan 2027)
+
+Work grid: client projects show 1 column on phones and 2 from 640px, with 4:5 tiles. Playground shows 2 columns on phones and 4 on desktop. This replaces any older grid rule.

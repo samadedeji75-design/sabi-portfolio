@@ -11,7 +11,7 @@ const image = thumbnail ?? cover;
 <a class="work-tile" href={`/work/${project.id}`}>
   <div class:list={["work-tile__frame", { "is-thumbnail": thumbnail }]}>
     {image ? (
-      <Image src={image} alt={coverAlt || ""} widths={[320, 480, 640]} sizes="(min-width: 1024px) 25vw, 50vw" />
+      <Image src={image} alt={coverAlt || ""} widths={[320, 480, 640, 960]} sizes="(min-width: 640px) 50vw, 100vw" />
     ) : <Placeholder ratio="4:5" />}
   </div>
   <span class="work-tile__title">{title}</span>

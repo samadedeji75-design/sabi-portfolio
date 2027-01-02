@@ -246,3 +246,7 @@ Always: no horizontal scroll, safe-area insets respected (`env(safe-area-inset-*
 - Do not use more than one red.
 - Do not bake text into images.
 - Do not copy the reference posters. Use them for style only. All final artwork is original.
+
+## Owner override (Jan 2027)
+
+Work grid: client projects show 1 column on phones and 2 from 640px, with 4:5 tiles. Playground shows 2 columns on phones and 4 on desktop. This replaces any older grid rule.

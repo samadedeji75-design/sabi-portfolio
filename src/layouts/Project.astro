@@ -58,7 +58,7 @@ const structuredData = {
       {project.gallery.length > 0 ? project.gallery.map((item) => (
         <figure>
           <Image src={item.src} alt={item.alt} widths={[480, 640, 960, 1280, 1600]} sizes="100vw" loading="lazy" />
-          {item.alt && <figcaption>{item.alt}</figcaption>}
+          {item.caption && <figcaption>{item.caption}</figcaption>}
         </figure>
       )) : (
         <>

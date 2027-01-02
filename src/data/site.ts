@@ -1,7 +1,7 @@
 export const site = {
   name: "SABi!",
   tagline: "The Art of Being Skilled.",
-  description: "Samuel Adedeji, known as SABi!, is a Lagos-based graphic designer specialising in branding, logo design, packaging, promotional graphics and visual communication.",
+  description: "Samuel Adedeji, known as SABi!, is a Lagos-based brand and packaging designer specialising in branding, logo design, packaging, promotional graphics and visual communication.",
   url: "https://sabi-portfolio.samadedeji75.workers.dev",
   email: "samadedeji75@gmail.com",
   whatsapp: "https://wa.me/2348161560444",
@@ -23,6 +23,6 @@ export const site = {
     { label: "Contact", href: "/contact" },
   ],
   heroWords: ["Design", "that", "hits."],
-  heroIdentity: "Samuel Adedeji | Graphic Designer & Visual Storyteller",
+  heroIdentity: "Samuel Adedeji | Brand & Packaging Designer",
   heroIntroduction: "I turn ideas into distinctive visual experiences through graphic design, branding and visual storytelling.",
 } as const;

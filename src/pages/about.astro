@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import MetaLabel from "../components/MetaLabel.astro";
 import Button from "../components/Button.astro";
 
-const description = "Samuel Adedeji is a Lagos-based graphic designer and visual storyteller known creatively as SABi!.";
+const description = "Samuel Adedeji is a Lagos-based brand and packaging designer known creatively as SABi!.";
 const steps = [
   {
     title: "Understand the Idea",
@@ -39,8 +39,8 @@ const tools = [
       <div class="about-page__portrait"><img src="/images/sabi-portrait.webp" alt="Samuel Adedeji" /></div>
       <div class="about-page__bio">
         <h2>Samuel Adedeji</h2>
-        <p class="about-page__role">Graphic Designer &amp; Visual Storyteller</p>
-        <p>I&apos;m Samuel Adedeji, a graphic designer based in Lagos, Nigeria, known creatively as SABi!. Since 2022 I&apos;ve worked on branding, logos, social media graphics, promotional materials and product labels, for freelance clients and for Rejig Wellness.</p>
+        <p class="about-page__role">Brand &amp; Packaging Designer</p>
+        <p>I&apos;m Samuel Adedeji, a brand and packaging designer based in Lagos, Nigeria, known creatively as SABi!. Since 2022 I&apos;ve worked on branding, logos, social media graphics, promotional materials and product labels, for freelance clients and for Rejig Wellness.</p>
         <p>My approach is exploratory. I enjoy understanding the idea behind a brief, trying different interpretations and developing designs that communicate with clarity and character. Music, art, literature and visual culture shape how I create.</p>
       </div>
     </div>
@@ -106,7 +106,7 @@ const tools = [
         <p>2024</p>
       </div>
     </section>
-    <div class="about-page__contact-link"><Button href="/contact">Get in touch</Button></div>
+    <div class="about-page__contact-link"><Button href="/Samuel-Adedeji-CV.pdf" external>Download CV</Button><Button href="/contact">Get in touch</Button></div>
   </article>
 </Base>
 <style>
@@ -142,7 +142,7 @@ const tools = [
   .about-page__experience-entry h4 { margin-top: 18px; font: 700 1rem/1.3 var(--font-body); }
   .about-page__experience-entry ul { display: grid; gap: 12px; margin-top: 12px; padding-left: 20px; }
   .about-page__experience-entry li { padding-left: 4px; }
-  .about-page__contact-link { display: flex; justify-content: center; padding: 36px var(--gutter) 64px; }
+  .about-page__contact-link { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; padding: 36px var(--gutter) 64px; }
   @media (min-width: 640px) {
     .about-page__intro { grid-template-columns: 1fr 1fr; }
     .about-page__portrait { min-height: clamp(520px, 52vw, 720px); aspect-ratio: auto; }

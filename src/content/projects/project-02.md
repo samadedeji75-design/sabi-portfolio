@@ -1,6 +1,6 @@
 ---
 title: "rejig. Activewear Collection"
-number: "02"
+number: "03"
 year: 2026
 category: "Branding"
 summary: "Faith-led activewear capsule pairing curved colour-block cuts with bold back typography across 2D flats and 3D mockups."
@@ -29,20 +29,19 @@ gallery:
   - src: "./images/project-02-cuffed-joggers.webp"
     alt: "Grey-backdrop flat-lay mockup showing front and back views of the off-white cuffed joggers with tapered charcoal side panels."
 featured: true
-order: 2
+order: 3
 client: "rejig."
 role: "Apparel design and 3D visualization"
 tools: ["Illustrator", "Photoshop"]
+group: client
+thumbnail: "./images/project-02-thumb.webp"
 ---
 
-## The brief
-rejig. needed an activewear collection built around faith, movement, and purpose. The goal was to create pieces that feel bold and structured enough for streetwear while keeping the graphics clear, legible, and grounded in scripture.
+## Problem
+A faith-led drop that still feels like streetwear.
 
-## The process
-The first thing that hits you is the curved side paneling. I used sweeping cuts across the tees and sweatpants to guide the eye down the body and build a sense of motion. I started from clean 2D flat sketches, pairing off-white bases with layered grey and charcoal blocks, then built a warm cream and dark brown colorway alongside fitted women's quarter-zip tops and cuffed joggers.
+## What I did
+Curved colour blocks, quiet fronts, loud scripture backs.
 
-## The final
-The front stays quiet with a small rust-brown rejig. wordmark and tagline. The back carries the weight: brush-lettered "LIVE. MOVE. BE." anchored by Acts 17:28 on the colour-blocked tees, and clean serif "I CAN!" with Philippians 4:13 on the minimalist tees and quarter-zips.
-
-## The result
-The contrast does the heavy lifting. Dark mannequins and neutral studio backdrops let the crisp off-white fabrics, sharp seams, and rust-brown accents pop straight away. Every piece holds together as one cohesive drop, moving easily from technical flat to full 3D showcase.
+## Outcome
+A capsule taken from 2D flats to 3D mockups.

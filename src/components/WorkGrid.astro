@@ -1,13 +1,15 @@
 ---
 import WorkTile from "./WorkTile.astro";
 import type { ProjectEntry } from "../lib/tiles";
-interface Props { projects: ProjectEntry[]; }
-const { projects } = Astro.props;
+interface Props { projects: ProjectEntry[]; compact?: boolean; }
+const { projects, compact = false } = Astro.props;
 ---
-<div class="work-grid">
+<div class:list={["work-grid", { "is-compact": compact }]}>
   {projects.map((project) => <WorkTile project={project} />)}
 </div>
 <style>
-  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(12px, 2vw, 24px); padding-inline: var(--edge); }
-  @media (min-width: 1024px) { .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .work-grid { display: grid; grid-template-columns: 1fr; gap: 40px 24px; padding-inline: var(--edge); }
+  .work-grid.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  @media (min-width: 640px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .work-grid.is-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>

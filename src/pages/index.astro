@@ -12,7 +12,8 @@ import { getCollection } from "astro:content";
 import { sortProjects } from "../lib/tiles";
 
 const projects = sortProjects(await getCollection("projects"));
-const featuredProjects = projects.filter((project) => project.data.featured);
+const client = projects.filter((project) => project.data.group === "client");
+const playground = projects.filter((project) => project.data.group === "playground");
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -30,20 +31,27 @@ const structuredData = {
   title={site.tagline}
   description={site.description}
   path="/"
-  documentTitle="SABi! | Samuel Adedeji, Graphic Designer"
+  documentTitle="SABi! | Samuel Adedeji, Brand & Packaging Designer"
   ogTitle="SABi! | The Art of Being Skilled."
-  ogDescription="Explore the work of Samuel Adedeji, a graphic designer creating distinctive visual identities, packaging and promotional designs."
+  ogDescription="Explore the work of Samuel Adedeji, a brand and packaging designer creating distinctive visual identities, packaging and promotional designs."
   structuredData={structuredData}
 >
   <Hero words={site.heroWords} identity={site.heroIdentity} introduction={site.heroIntroduction} />
-  <Marquee words={site.marquee} />
   <section class="selected-work" aria-labelledby="selected-work-title">
     <div class="selected-work__heading">
       <h2 id="selected-work-title">Selected Work</h2>
-      <MetaLabel label={`${featuredProjects.length} projects`} tone="black" />
+      <MetaLabel label={`${client.length} projects`} tone="black" />
     </div>
-    <p class="selected-work__intro">A collection of visual explorations, client projects and creative experiments. Each project is an opportunity to interpret an idea and give it a visual identity of its own.</p>
-    <WorkGrid projects={featuredProjects} />
+    <p class="selected-work__intro">Brand, packaging and flyer work for real clients.</p>
+    <WorkGrid projects={client} />
+  </section>
+  <Marquee words={site.marquee} />
+  <section class="selected-work" aria-labelledby="playground-title">
+    <div class="selected-work__heading">
+      <h2 id="playground-title">Playground</h2>
+    </div>
+    <p class="selected-work__intro">Self-initiated posters and experiments.</p>
+    <WorkGrid projects={playground} compact />
     <div class="selected-work__action">
       <Button href="/work">See the Work</Button>
     </div>
@@ -63,7 +71,7 @@ const structuredData = {
     <div class="about-teaser__copy">
       <MetaLabel label="A Little About Me" tone="gray" />
       <h2 id="about-teaser-title">Ideas with<br />a point of view.</h2>
-      <p>I&apos;m Samuel Adedeji, a graphic designer based in Lagos, Nigeria, known creatively as SABi!. I&apos;m interested in the relationship between ideas and visual expression. My work draws from design, music, art and visual culture, with an approach that balances experimentation and clarity.</p>
+      <p>I&apos;m Samuel Adedeji, a brand and packaging designer based in Lagos, Nigeria, known creatively as SABi!. I&apos;m interested in the relationship between ideas and visual expression. My work draws from design, music, art and visual culture, with an approach that balances experimentation and clarity.</p>
       <Button href="/about">More about me</Button>
     </div>
   </section>

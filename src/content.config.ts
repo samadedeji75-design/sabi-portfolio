@@ -13,6 +13,7 @@ const projects = defineCollection({
     cover: image().optional(),
     coverAlt: z.string().default(""),
     thumbnail: image().optional(),
+    group: z.enum(["client", "playground"]).default("client"),
     featured: z.boolean().default(false),
     order: z.number().default(99),
     client: z.string().optional(),
@@ -21,6 +22,7 @@ const projects = defineCollection({
     gallery: z.array(z.object({
       src: image(),
       alt: z.string(),
+      caption: z.string().optional(),
     })).default([]),
     quote: z.object({ text: z.string(), by: z.string() }).optional(),
     draft: z.boolean().default(false),
